@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Classes | BANO QABIL</title>
+  <title>Classes | MHIT</title>
   <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -122,9 +122,66 @@
     .dark-mode .modal-box label {
       color: rgba(255,255,255,0.85);
     }
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: #131212; color: white;
+      padding: 14px 24px; border-radius: 12px; font-family: 'Inter', sans-serif;
+      font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 200;
+      transform: translateY(80px); opacity: 0; transition: all 0.35s ease;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .dark-mode .toast { background: #2563eb; }
+    .pagination-btn {
+      padding: 6px 14px; border: 1px solid #e5e7eb; border-radius: 8px;
+      background: transparent; font-family: 'Inter', sans-serif; font-size: 13px;
+      color: #374151; cursor: pointer; transition: all 0.2s ease;
+    }
+    .pagination-btn:hover { background: #f3f4f6; }
+    .pagination-btn.active { background: #D5D5D5; color: #131212; border-color: #D5D5D5; }
+    .pagination-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dark-mode .pagination-btn { color: rgba(255,255,255,0.7) !important; border-color: rgba(255,255,255,0.15) !important; }
+    .dark-mode .pagination-btn:hover { background: rgba(255,255,255,0.08) !important; }
+    .dark-mode .pagination-btn.active { background: #D5D5D5 !important; color: #131212 !important; border-color: #D5D5D5 !important; }
+  
+    
+    /* mobile-top-bar-css */
+    .mobile-top-bar{ display:none; }
+    @media (max-width: 768px){
+      .mobile-top-bar{ position:fixed; top:0; left:0; right:0; height:56px; background:#ffffff; border-bottom:1px solid rgba(0,0,0,.08); display:flex; align-items:center; gap:12px; padding:0 14px; z-index:60; }
+      .dark-mode .mobile-top-bar{ background:#1a1a30; border-bottom-color:rgba(255,255,255,.08); }
+      #mobileMenuBtn{ width:40px; height:40px; border-radius:10px; border:1px solid rgba(0,0,0,.08); background:#f5f5f5; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; color:#131212; flex-shrink:0; }
+      .dark-mode #mobileMenuBtn{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.1); color:#fff; }
+      #mobileMenuBtn svg{ width:20px; height:20px; }
+      .mobile-top-title{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:#131212; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .dark-mode .mobile-top-title{ color:rgba(255,255,255,.9); }
+      /* hide old inline burger buttons in page headers on mobile */
+      #sidebarToggleBtn{ display:none !important; }
+      body{ padding-top:56px !important; }
+    }
+    /* mobile-menu-btn-fix */
+    @media (max-width: 768px){
+      #sidebarToggleBtn{ }
+  
+    /* mobile-sidebar-unify */
+    @media (max-width: 768px){
+      aside, .sidebar { position:fixed !important; left:-280px !important; top:0 !important; z-index:80 !important; height:100vh !important; width:260px !important; min-width:260px !important; transition:left .3s ease !important; overflow-y:auto !important; }
+      aside.mobile-open, .sidebar.mobile-open { left:0 !important; }
+      #sidebarOverlay{ z-index:70 !important; }
+      .mobile-top-bar{ z-index:75 !important; }
+      /* hide duplicate in-content burger buttons on mobile; top bar handles menu */
+      #sidebarToggleBtn{ display:none !important; }
+      main, .main-content, .flex-1{ width:100% !important; }
+    }
   </style>
 </head>
-<body>
+ <body>
+  <!-- Mobile Top Bar -->
+  <div id="mobileTopBar" class="mobile-top-bar">
+    <button id="mobileMenuBtn" type="button" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="mobile-top-title">Classes - MHIT</span>
+  </div>
   <div class="min-h-screen w-full flex">
 
     <!-- Sidebar -->
@@ -132,14 +189,13 @@
       <div class="flex flex-col items-center gap-2 px-6 pt-8 pb-6 border-b border-white/10">
         <div class="w-16 h-16 md:w-[72px] md:h-[72px] relative shrink-0">
           <img
-            src="src/Images/b6992fb263e6ca7097b6bce9321d2927f95f139f.png"
-            alt="Bano Qabil"
+            src="src/Images/MHIT Attend Logo Duo.png"
+            alt="MHIT Logo"
             class="absolute inset-0 w-full h-full object-contain"
-            onerror="var p=this.parentElement;this.remove();var d=document.createElement('div');d.className='w-full h-full flex items-center justify-center bg-[#1a1a2e] rounded-full';d.textContent='BQ';d.style.cssText='font-size:28px;color:white;font-weight:700;font-family:&quot;Ibarra Real Nova&quot;,serif;display:flex;align-items:center;justify-content:center;width:100%;height:100%';p.appendChild(d)" />
+            onerror="var p=this.parentElement;this.remove();var d=document.createElement('div');d.className='w-full h-full flex items-center justify-center bg-[#1a1a2e] rounded-full';d.textContent='M';d.style.cssText='font-size:28px;color:white;font-weight:700;font-family:&quot;Ibarra Real Nova&quot;,serif;display:flex;align-items:center;justify-content:center;width:100%;height:100%';p.appendChild(d)" />
         </div>
         <div class="text-center">
-          <p class="text-sm font-bold text-white leading-tight" style="font-family: 'Ibarra Real Nova', serif">BANO QABIL</p>
-          <p class="text-[11px] text-white/50 leading-tight" style="font-family: 'Inter', sans-serif">Attendance Management System</p>
+          <p class="text-sm font-bold text-white leading-tight" style="font-family: 'Inter', sans-serif">Smart Attendance Management System</p>
         </div>
       </div>
 
@@ -202,7 +258,7 @@
             </svg>
           </div>
           <p class="text-[12px] font-semibold text-white/60 tracking-wider uppercase" style="font-family: 'Inter', sans-serif">Team E Project</p>
-          <p class="text-[9px] text-white/30 mt-0.5 tracking-wide" style="font-family: 'Inter', sans-serif">Attendance Management System</p>
+          <p class="text-[9px] text-white/30 mt-0.5 tracking-wide" style="font-family: 'Inter', sans-serif">Smart Attendance Management System</p>
         </div>
       </div>
     </aside>
@@ -259,10 +315,7 @@
           <svg class="w-4 h-4 md:w-5 md:h-5 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
           </svg>
-          <input type="text" placeholder="Search classes..." class="bg-transparent border-none outline-none text-xs md:text-sm text-black w-full" style="font-family: 'Inter', sans-serif" />
-          <svg id="sidebarToggleBtn" class="w-4 h-4 md:w-5 md:h-5 text-black/50 shrink-0 cursor-pointer hover:text-black transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" />
-          </svg>
+          <input id="searchInput" type="text" placeholder="Search classes..." class="bg-transparent border-none outline-none text-xs md:text-sm text-black w-full" style="font-family: 'Inter', sans-serif" />
           <svg id="viewToggleBtn" class="w-4 h-4 md:w-5 md:h-5 text-black/50 shrink-0 cursor-pointer hover:text-black transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
           </svg>
@@ -270,13 +323,56 @@
       </div>
 
       <!-- Dynamic Classes Area -->
-      <div id="classCardsContainer" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-        <div id="emptyPlaceholder" class="col-span-full flex flex-col items-center justify-center py-8">
-          <hr class="w-full border-t border-black/10 mb-4" />
-          <svg class="w-12 h-12 text-black/30 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" />
-          </svg>
-          <p class="text-sm text-black/40 text-center" style="font-family: 'Inter', sans-serif">No data available</p>
+      <div id="classGridWrap">
+        <div id="classCardsContainer" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
+          <div id="emptyPlaceholder" class="col-span-full flex flex-col items-center justify-center py-8">
+            <hr class="w-full border-t border-black/10 mb-4" />
+            <svg class="w-12 h-12 text-black/30 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" />
+            </svg>
+            <p class="text-sm text-black/40 text-center" style="font-family: 'Inter', sans-serif">No data available</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classes List (table view) -->
+      <div id="classTableWrap" style="display:none">
+        <div class="bg-[#D8E6FE] rounded-[16px] shadow-sm border border-black/5 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table id="classTable" class="w-full" style="display:none">
+              <thead>
+                <tr class="bg-[#D5D5D5] text-left">
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">#</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Class</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Students</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Time</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Day</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Session</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Room</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Trainer</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70" style="font-family: 'Inter', sans-serif">Gender</th>
+                  <th class="px-3 py-3 text-sm font-semibold text-black/70 text-center" style="font-family: 'Inter', sans-serif">Action</th>
+                </tr>
+              </thead>
+              <tbody id="classTableBody"></tbody>
+            </table>
+          </div>
+          <div id="tableEmptyPlaceholder" class="flex flex-col items-center justify-center py-12">
+            <svg class="w-12 h-12 text-black/30 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><polyline points="10 9 9 9 8 9" />
+            </svg>
+            <p class="text-sm text-black/40 text-center" style="font-family: 'Inter', sans-serif">No data available</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div id="paginationBar" class="flex items-center justify-between mt-4" style="display:none">
+        <p id="paginationInfo" class="text-sm text-black/50" style="font-family: 'Inter', sans-serif"></p>
+        <div class="flex items-center gap-2">
+          <button id="prevPageBtn" class="pagination-btn" disabled>Previous</button>
+          <div id="pageNumbers" class="flex items-center gap-1"></div>
+          <button id="nextPageBtn" class="pagination-btn">Next</button>
         </div>
       </div>
 
@@ -296,7 +392,7 @@
             <svg class="w-5 h-5 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
             </svg>
-            <p class="text-lg font-bold text-[#131212]" style="font-family: 'Ibarra Real Nova', serif">Create New Class</p>
+            <p id="classModalTitle" class="text-lg font-bold text-[#131212]" style="font-family: 'Ibarra Real Nova', serif">Create New Class</p>
           </div>
           <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center hover:bg-black/10 transition-all cursor-pointer">
             <svg class="w-4 h-4 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -306,8 +402,10 @@
         </div>
         <div class="flex flex-col gap-4">
           <div>
-            <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Class Name</label>
-            <input id="inputClassName" type="text" placeholder="e.g. Web Development" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+            <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Class / Subject</label>
+            <select id="inputClassName" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+              <option value="">Select Class / Subject</option>
+            </select>
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Total Students</label>
@@ -315,11 +413,15 @@
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Time</label>
-            <input id="inputTime" type="text" placeholder="e.g. 10:00 AM - 12:00 PM" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+            <select id="inputTime" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+              <option value="">Select Time</option>
+            </select>
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Day</label>
-            <input id="inputDay" type="text" placeholder="e.g. Monday, Wednesday" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+            <select id="inputDay" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+              <option value="">Select Day</option>
+            </select>
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Session</label>
@@ -336,11 +438,15 @@
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Trainer</label>
-            <input id="inputTrainer" type="text" placeholder="e.g. John Doe" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+            <select id="inputTrainer" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+              <option value="">Select Trainer</option>
+            </select>
           </div>
           <div>
             <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Room</label>
-            <input id="inputRoom" type="text" placeholder="e.g. Room 204" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+            <select id="inputRoom" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+              <option value="">Select Room</option>
+            </select>
           </div>
         </div>
         <button id="createClassBtn" class="w-full mt-6 bg-[#131212] text-white py-3 rounded-full text-sm font-semibold hover:opacity-80 transition-all cursor-pointer" style="font-family: 'Inter', sans-serif">Create Class</button>
@@ -361,8 +467,8 @@
           </button>
         </div>
         <div class="text-center py-4">
-          <p id="deleteMsg" class="text-base font-semibold text-black mb-2" style="font-family:'Inter',sans-serif">Delete this class?</p>
-          <p class="text-sm text-black/50" style="font-family:'Inter',sans-serif">All students, timetable slots, and attendance records for this class will also be removed.</p>
+          <p id="deleteMsg" class="text-base font-semibold text-black mb-2" style="font-family:'Inter',sans-serif">Move this class to Trash?</p>
+          <p class="text-sm text-black/50" style="font-family:'Inter',sans-serif">You can restore it later from the Trash page.</p>
         </div>
         <div class="flex gap-3 mt-4">
           <button id="cancelDeleteBtn" class="flex-1 py-3 rounded-full border border-black/10 text-sm font-medium text-black/70 hover:bg-black/5 transition-all cursor-pointer" style="font-family:'Inter',sans-serif">Cancel</button>
@@ -372,9 +478,25 @@
     </div>
   </div>
 
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toastMessage">Success!</span>
+  </div>
+
   <script>
     var CLASSES_KEY = 'classesData';
+    var TRASH_KEY = 'trashData';
+    var classesData = [];
+    var filteredClasses = [];
+    var editingIndex = -1;
     var deleteTarget = null;
+    var searchQuery = '';
+    var currentView = 'grid';
+    var currentPage = 1;
+    var perPage = 10;
 
     function loadClasses() {
       try { return JSON.parse(localStorage.getItem(CLASSES_KEY)) || []; } catch(e) { return []; }
@@ -384,63 +506,285 @@
       localStorage.setItem(CLASSES_KEY, JSON.stringify(classes));
     }
 
+    function loadClassesData() {
+      classesData = loadClasses();
+      filteredClasses = [].concat(classesData);
+    }
+
+    function saveClassesData() {
+      localStorage.setItem(CLASSES_KEY, JSON.stringify(classesData));
+    }
+
+    function loadTrash() {
+      try { return JSON.parse(localStorage.getItem(TRASH_KEY)) || []; } catch(e) { return []; }
+    }
+
+    function saveTrash(d) {
+      localStorage.setItem(TRASH_KEY, JSON.stringify(d));
+    }
+
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      document.getElementById('toastMessage').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(function() { el.classList.remove('show'); }, 2800);
+    }
+
+    var DAY_LABELS = {
+      'monday-tuesday': 'Monday - Tuesday',
+      'wednesday-thursday': 'Wednesday - Thursday',
+      'saturday-sunday': 'Saturday - Sunday'
+    };
+
+    function loadTimetable() {
+      try { return JSON.parse(localStorage.getItem('timetableData')) || []; } catch(e) { return []; }
+    }
+
+    function fillSelect(id, values, placeholder) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      var prev = sel.value;
+      sel.innerHTML = '<option value="">' + placeholder + '</option>';
+      values.forEach(function(v) {
+        var opt = document.createElement('option');
+        opt.value = opt.textContent = v;
+        sel.appendChild(opt);
+      });
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === prev) { sel.value = prev; break; }
+      }
+    }
+
+    // Class data is derived from the timetable. These dropdowns keep
+    // growing every time a new timetable slot is created.
+    function populateClassDropdowns() {
+      var slots = loadTimetable();
+      var subjects = {}, times = {}, trainers = {}, rooms = {}, days = {};
+      slots.forEach(function(s) {
+        if (s.subject) subjects[s.subject] = true;
+        if (s.time) times[s.time] = true;
+        if (s.trainer) trainers[s.trainer] = true;
+        if (s.room) rooms[s.room] = true;
+        if (s.day) days[DAY_LABELS[s.day] || s.day] = true;
+      });
+      fillSelect('inputClassName', Object.keys(subjects).sort(), 'Select Class / Subject');
+      fillSelect('inputTime', Object.keys(times).sort(), 'Select Time');
+      fillSelect('inputDay', Object.keys(days).sort(), 'Select Day');
+      fillSelect('inputTrainer', Object.keys(trainers).sort(), 'Select Trainer');
+      fillSelect('inputRoom', Object.keys(rooms).sort(), 'Select Room');
+    }
+
+    // When a subject is chosen, pre-fill its details from the timetable.
+    function autoFillClassFromSubject() {
+      var subject = document.getElementById('inputClassName').value;
+      if (!subject) return;
+      var slots = loadTimetable();
+      var match = null;
+      for (var i = 0; i < slots.length; i++) {
+        if (slots[i].subject === subject) { match = slots[i]; break; }
+      }
+      if (!match) return;
+      if (match.time) document.getElementById('inputTime').value = match.time;
+      if (match.day) document.getElementById('inputDay').value = DAY_LABELS[match.day] || match.day;
+      if (match.trainer) document.getElementById('inputTrainer').value = match.trainer;
+      if (match.room) document.getElementById('inputRoom').value = match.room;
+    }
+
     function esc(str){ var d=document.createElement('div'); d.appendChild(document.createTextNode(str)); return d.innerHTML; }
 
-    function renderClassCard(cls) {
+    function setSelectValue(id, value) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      value = value || '';
+      var found = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === value) { found = true; break; }
+      }
+      if (!found && value) {
+        var opt = document.createElement('option');
+        opt.value = opt.textContent = value;
+        sel.appendChild(opt);
+      }
+      sel.value = value;
+    }
+
+    function emptyClassesHTML() {
+      return '<div class="col-span-full flex flex-col items-center justify-center py-8">' +
+        '<svg class="w-12 h-12 text-black/30 mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>' +
+        '<p class="text-sm text-black/40 text-center" style="font-family: \'Inter\', sans-serif">No classes found</p></div>';
+    }
+
+    function renderClassCard(cls, idx) {
       var card = document.createElement('div');
       card.className = 'bg-[#D8E6FE] rounded-[16px] p-3 shadow-sm border border-black/5 relative';
-      card.setAttribute('data-name', cls.name.toLowerCase());
       card.innerHTML =
-        '<button class="delete-class-btn absolute top-2 right-2 w-7 h-7 rounded-full bg-red-500/20 flex items-center justify-center hover:bg-red-500/40 transition-all cursor-pointer" data-class="'+esc(cls.name)+'">' +
-          '<svg class="w-3.5 h-3.5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
-        '</button>' +
-        '<div class="flex items-start justify-between mb-3 pr-6">' +
-          '<p class="text-base font-bold text-black" style="font-family: \'Ibarra Real Nova\', serif">' + cls.name + '</p>' +
-          '<span class="text-xs font-semibold px-3 py-1 rounded-full bg-black/10 text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.gender + '</span>' +
+        '<div class="absolute top-2 right-2 flex gap-1">' +
+          '<button type="button" class="edit-class-btn w-7 h-7 rounded-full bg-black/10 flex items-center justify-center hover:bg-black/20 transition-all cursor-pointer" data-idx="' + idx + '" title="Edit Class">' +
+            '<svg class="w-3.5 h-3.5 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+          '</button>' +
+          '<button type="button" class="delete-class-btn w-7 h-7 rounded-full bg-red-500/20 flex items-center justify-center hover:bg-red-500/40 transition-all cursor-pointer" data-idx="' + idx + '" title="Move to Trash">' +
+            '<svg class="w-3.5 h-3.5 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="flex items-start justify-between mb-3 pr-16">' +
+          '<p class="text-base font-bold text-black" style="font-family: \'Ibarra Real Nova\', serif">' + esc(cls.name) + '</p>' +
+          '<span class="text-xs font-semibold px-3 py-1 rounded-full bg-black/10 text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.gender || '-') + '</span>' +
         '</div>' +
         '<div class="flex flex-col gap-2">' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.totalStudents + ' Students</span></div>' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.time + '</span></div>' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.day + '</span></div>' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.session + '</span></div>' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.room + '</span></div>' +
-          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + cls.trainer + '</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.totalStudents || '0') + ' Students</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.time || '-') + '</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.day || '-') + '</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.session || '-') + '</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.room || '-') + '</span></div>' +
+          '<div class="flex items-center gap-2"><svg class="w-4 h-4 text-black/50 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span class="text-sm text-black/70" style="font-family: \'Inter\', sans-serif">' + esc(cls.trainer || '-') + '</span></div>' +
         '</div>';
       return card;
     }
 
-    function renderAllClasses() {
-      var classes = loadClasses();
-      var container = document.getElementById('classCardsContainer');
-      var placeholder = document.getElementById('emptyPlaceholder');
-      container.innerHTML = '';
-      if (classes.length === 0) {
-        container.appendChild(placeholder);
-        return;
-      }
-      classes.forEach(function(c) {
-        container.appendChild(renderClassCard(c));
-      });
+    function paginate() {
+      var total = filteredClasses.length;
+      var totalPages = Math.ceil(total / perPage) || 1;
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+      var start = (currentPage - 1) * perPage;
+      var end = Math.min(start + perPage, total);
+      return { total: total, totalPages: totalPages, start: start, end: end, pageData: filteredClasses.slice(start, end) };
     }
 
-    function deleteClass(className) {
-      var classes = loadClasses();
-      var filtered = classes.filter(function(c){ return c.name !== className; });
-      saveClasses(filtered);
+    function updatePagination(tp, start, end, total) {
+      var bar = document.getElementById('paginationBar');
+      var info = document.getElementById('paginationInfo');
+      var pn = document.getElementById('pageNumbers');
+      var pb = document.getElementById('prevPageBtn');
+      var nb = document.getElementById('nextPageBtn');
+      if (total === 0) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      info.textContent = 'Showing ' + (start + 1) + '-' + end + ' of ' + total;
+      pb.disabled = currentPage <= 1; nb.disabled = currentPage >= tp;
+      pn.innerHTML = '';
+      var sp = Math.max(1, currentPage - 2);
+      var ep = Math.min(tp, currentPage + 2);
+      if (sp > 1) { addPageNum(1, pn); if (sp > 2) addDots(pn); }
+      for (var i = sp; i <= ep; i++) addPageNum(i, pn);
+      if (ep < tp) { if (ep < tp - 1) addDots(pn); addPageNum(tp, pn); }
+    }
 
-      var students = []; try { students = JSON.parse(localStorage.getItem('studentsData')) || []; } catch(e){}
-      var filteredStudents = students.filter(function(s){ return (s.subject||s.class) !== className; });
-      localStorage.setItem('studentsData', JSON.stringify(filteredStudents));
+    function addPageNum(p, parent) {
+      var b = document.createElement('button');
+      b.className = 'pagination-btn' + (p === currentPage ? ' active' : '');
+      b.textContent = p;
+      b.addEventListener('click', function () { currentPage = p; rerenderCurrentView(); });
+      parent.appendChild(b);
+    }
+    function addDots(parent) { var d = document.createElement('span'); d.className = 'px-2 text-sm text-black/40'; d.textContent = '...'; parent.appendChild(d); }
 
-      var slots = []; try { slots = JSON.parse(localStorage.getItem('timetableData')) || []; } catch(e){}
-      var filteredSlots = slots.filter(function(s){ return s['class'] !== className; });
-      localStorage.setItem('timetableData', JSON.stringify(filteredSlots));
+    function renderAllClasses() {
+      var container = document.getElementById('classCardsContainer');
+      var pg = paginate();
+      container.innerHTML = '';
+      if (pg.total === 0) {
+        container.innerHTML = emptyClassesHTML();
+        document.getElementById('paginationBar').style.display = 'none';
+        return;
+      }
+      pg.pageData.forEach(function(c, i) { container.appendChild(renderClassCard(c, pg.start + i)); });
+      updatePagination(pg.totalPages, pg.start, pg.end, pg.total);
+    }
 
-      var sessions = []; try { sessions = JSON.parse(localStorage.getItem('attendanceSessions')) || []; } catch(e){}
-      var filteredSessions = sessions.filter(function(s){ return s.class !== className; });
-      localStorage.setItem('attendanceSessions', JSON.stringify(filteredSessions));
+    function renderClassTable() {
+      var tbody = document.getElementById('classTableBody');
+      var table = document.getElementById('classTable');
+      var placeholder = document.getElementById('tableEmptyPlaceholder');
+      var pg = paginate();
+      tbody.innerHTML = '';
+      if (pg.total === 0) {
+        table.style.display = 'none';
+        placeholder.style.display = 'flex';
+        document.getElementById('paginationBar').style.display = 'none';
+        return;
+      }
+      table.style.display = 'table';
+      placeholder.style.display = 'none';
+      pg.pageData.forEach(function(c, i) {
+        var gi = pg.start + i;
+        var tr = document.createElement('tr');
+        tr.className = 'border-t border-black/5 hover:bg-black/5 transition-all';
+        tr.innerHTML =
+          '<td class="px-3 py-3 text-sm text-black/60">' + (gi + 1) + '</td>' +
+          '<td class="px-3 py-3 text-sm font-semibold text-black/80">' + esc(c.name) + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.totalStudents || '0') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.time || '-') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.day || '-') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.session || '-') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.room || '-') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.trainer || '-') + '</td>' +
+          '<td class="px-3 py-3 text-sm text-black/60">' + esc(c.gender || '-') + '</td>' +
+          '<td class="px-3 py-3"><div class="flex items-center justify-center gap-1">' +
+            '<button type="button" class="edit-class-btn w-7 h-7 rounded-full hover:bg-black/10 flex items-center justify-center transition-all cursor-pointer" data-idx="' + gi + '" title="Edit Class"><svg class="w-3.5 h-3.5 text-black/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>' +
+            '<button type="button" class="delete-class-btn w-7 h-7 rounded-full hover:bg-red-100 flex items-center justify-center transition-all cursor-pointer" data-idx="' + gi + '" title="Move to Trash"><svg class="w-3.5 h-3.5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>' +
+          '</div></td>';
+        tbody.appendChild(tr);
+      });
+      updatePagination(pg.totalPages, pg.start, pg.end, pg.total);
+    }
 
-      renderAllClasses();
+    function rerenderCurrentView() {
+      if (currentView === 'table') { renderClassTable(); }
+      else { renderAllClasses(); }
+    }
+
+    function filterClasses() {
+      if (!searchQuery) {
+        filteredClasses = [].concat(classesData);
+      } else {
+        filteredClasses = classesData.filter(function(c) {
+          return (c.name || '').toLowerCase().indexOf(searchQuery) !== -1 ||
+                 (c.trainer || '').toLowerCase().indexOf(searchQuery) !== -1 ||
+                 (c.room || '').toLowerCase().indexOf(searchQuery) !== -1 ||
+                 (c.day || '').toLowerCase().indexOf(searchQuery) !== -1 ||
+                 (c.time || '').toLowerCase().indexOf(searchQuery) !== -1;
+        });
+      }
+      currentPage = 1;
+      rerenderCurrentView();
+    }
+
+    function applyView() {
+      var gridWrap = document.getElementById('classGridWrap');
+      var tableWrap = document.getElementById('classTableWrap');
+      if (currentView === 'table') {
+        gridWrap.style.display = 'none';
+        tableWrap.style.display = 'block';
+      } else {
+        gridWrap.style.display = '';
+        tableWrap.style.display = 'none';
+      }
+      rerenderCurrentView();
+    }
+
+    function toggleClassView() {
+      currentView = (currentView === 'table') ? 'grid' : 'table';
+      localStorage.setItem('classesViewMode', currentView);
+      applyView();
+    }
+
+    function moveClassToTrash(idx) {
+      var cls = filteredClasses[idx];
+      if (!cls) return;
+      var realIdx = classesData.indexOf(cls);
+      if (realIdx === -1) return;
+      classesData.splice(realIdx, 1);
+      saveClassesData();
+      var trash = loadTrash();
+      var item = Object.assign({}, cls);
+      item.type = 'class';
+      item.deletedAt = new Date().toISOString();
+      trash.push(item);
+      saveTrash(trash);
+      filterClasses();
+      showToast('"' + cls.name + '" moved to Trash.');
     }
 
     function showCreateMode() {
@@ -448,26 +792,57 @@
       document.getElementById('deleteMode').style.display = 'none';
     }
 
-    function showDeleteMode(name) {
-      deleteTarget = name;
-      document.getElementById('deleteMsg').textContent = 'Delete "' + name + '" and all its data?';
+    function showDeleteMode(idx) {
+      var cls = filteredClasses[idx];
+      if (!cls) return;
+      deleteTarget = idx;
+      document.getElementById('deleteMsg').textContent = 'Move "' + cls.name + '" to Trash?';
       document.getElementById('createMode').style.display = 'none';
       document.getElementById('deleteMode').style.display = '';
+    }
+
+    function resetClassModal() {
+      editingIndex = -1;
+      showCreateMode();
+      document.getElementById('classModalTitle').textContent = 'Create New Class';
+      document.getElementById('createClassBtn').textContent = 'Create Class';
+      populateClassDropdowns();
+      document.getElementById('inputClassName').value = '';
+      document.getElementById('inputTotalStudents').value = '';
+      document.getElementById('inputTime').value = '';
+      document.getElementById('inputDay').value = '';
+      document.getElementById('inputSession').value = '';
+      document.getElementById('inputGender').value = '';
+      document.getElementById('inputTrainer').value = '';
+      document.getElementById('inputRoom').value = '';
+    }
+
+    function openEditClass(idx) {
+      var cls = filteredClasses[idx];
+      if (!cls) return;
+      editingIndex = classesData.indexOf(cls);
+      showCreateMode();
+      populateClassDropdowns();
+      document.getElementById('classModalTitle').textContent = 'Edit Class';
+      document.getElementById('createClassBtn').textContent = 'Update Class';
+      setSelectValue('inputClassName', cls.name);
+      document.getElementById('inputTotalStudents').value = cls.totalStudents || '';
+      setSelectValue('inputTime', cls.time);
+      setSelectValue('inputDay', cls.day);
+      document.getElementById('inputSession').value = cls.session || '';
+      setSelectValue('inputGender', cls.gender);
+      setSelectValue('inputTrainer', cls.trainer);
+      setSelectValue('inputRoom', cls.room);
+      document.getElementById('modalOverlay').classList.add('show');
     }
 
     var sidebar = document.querySelector('aside');
     var overlay = document.getElementById('sidebarOverlay');
     var sidebarBtn = document.getElementById('sidebarToggleBtn');
 
-    function toggleSidebarMobile() {
-      sidebar.classList.toggle('mobile-open');
-      overlay.classList.toggle('show');
-    }
+    function toggleSidebarMobile(){ /* MOBILE_UNIFIED_NOOP */ var b=document.getElementById('mobileMenuBtn'); if(b) b.click(); }
 
-    function closeMobileSidebar() {
-      sidebar.classList.remove('mobile-open');
-      overlay.classList.remove('show');
-    }
+    function closeMobileSidebar(){ /* MOBILE_UNIFIED_NOOP */ var s=document.querySelector('aside')||document.querySelector('.sidebar'); var o=document.getElementById('sidebarOverlay'); if(s) s.classList.remove('mobile-open'); if(o) o.classList.remove('show'); document.body.style.overflow=''; }
 
     if (sidebarBtn) {
       sidebarBtn.addEventListener('click', function () {
@@ -530,16 +905,30 @@
     var addClassBtn = document.getElementById('addClassBtn');
     var closeModalBtn = document.getElementById('closeModalBtn');
     var createClassBtn = document.getElementById('createClassBtn');
-    var classCardsContainer = document.getElementById('classCardsContainer');
-    var emptyPlaceholder = document.getElementById('emptyPlaceholder');
 
     addClassBtn.addEventListener('click', function () {
-      showCreateMode();
+      resetClassModal();
       modalOverlay.classList.add('show');
     });
 
+    document.getElementById('inputClassName').addEventListener('change', autoFillClassFromSubject);
+
+    document.getElementById('searchInput').addEventListener('input', function () {
+      searchQuery = this.value.trim().toLowerCase();
+      filterClasses();
+    });
+
+    var viewBtn = document.getElementById('viewToggleBtn');
+    if (viewBtn) {
+      viewBtn.addEventListener('click', toggleClassView);
+      viewBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.click(); }
+      });
+    }
+
     closeModalBtn.addEventListener('click', function () {
       modalOverlay.classList.remove('show');
+      editingIndex = -1;
     });
 
     document.getElementById('closeDeleteModalBtn').addEventListener('click', function () {
@@ -551,8 +940,8 @@
     });
 
     document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
-      if (deleteTarget) {
-        deleteClass(deleteTarget);
+      if (deleteTarget !== null) {
+        moveClassToTrash(deleteTarget);
         deleteTarget = null;
         modalOverlay.classList.remove('show');
       }
@@ -561,6 +950,7 @@
     modalOverlay.addEventListener('click', function (e) {
       if (e.target === modalOverlay) {
         modalOverlay.classList.remove('show');
+        editingIndex = -1;
       }
     });
 
@@ -579,8 +969,7 @@
         return;
       }
 
-      var classes = loadClasses();
-      classes.push({
+      var obj = {
         name: className,
         totalStudents: totalStudents,
         time: time,
@@ -589,36 +978,78 @@
         room: room,
         trainer: trainer,
         gender: gender
-      });
-      saveClasses(classes);
+      };
 
-      renderAllClasses();
-
-      document.getElementById('inputClassName').value = '';
-      document.getElementById('inputTotalStudents').value = '';
-      document.getElementById('inputTime').value = '';
-      document.getElementById('inputDay').value = '';
-      document.getElementById('inputSession').value = '';
-      document.getElementById('inputRoom').value = '';
-      document.getElementById('inputTrainer').value = '';
-      document.getElementById('inputGender').value = '';
-
+      if (editingIndex >= 0) {
+        classesData[editingIndex] = obj;
+        showToast('"' + className + '" updated successfully.');
+      } else {
+        classesData.push(obj);
+        showToast('"' + className + '" created successfully.');
+      }
+      saveClassesData();
+      editingIndex = -1;
       modalOverlay.classList.remove('show');
+      populateClassDropdowns();
+      filterClasses();
     });
 
-    document.getElementById('classCardsContainer').addEventListener('click', function(e){
-      var btn = e.target.closest('.delete-class-btn');
-      if(btn){
-        var name = btn.getAttribute('data-class');
-        showDeleteMode(name);
+    function handleClassAction(e) {
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-idx'), 10);
+      if (btn.classList.contains('edit-class-btn')) {
+        openEditClass(idx);
+      } else if (btn.classList.contains('delete-class-btn')) {
+        showDeleteMode(idx);
         modalOverlay.classList.add('show');
       }
-    });
+    }
+    document.getElementById('classCardsContainer').addEventListener('click', handleClassAction);
+    document.getElementById('classTableBody').addEventListener('click', handleClassAction);
 
-    renderAllClasses();
+    document.getElementById('prevPageBtn').addEventListener('click', function () { if (currentPage > 1) { currentPage--; rerenderCurrentView(); } });
+    document.getElementById('nextPageBtn').addEventListener('click', function () { var tp = Math.ceil(filteredClasses.length / perPage); if (currentPage < tp) { currentPage++; rerenderCurrentView(); } });
+
+    loadClassesData();
+    currentView = localStorage.getItem('classesViewMode') === 'table' ? 'table' : 'grid';
+    populateClassDropdowns();
+    applyView();
     (function(){var d=localStorage.getItem('activeAttSession');var b=document.getElementById('activeSessionBadge');if(d){try{var s=JSON.parse(d);if(s.active){b.textContent=s.label;b.classList.remove('hidden');}}catch(e){}}})();
     (function(){var d=localStorage.getItem('studySessions');if(d){try{var s=JSON.parse(d);var a=s.filter(function(x){return x.status==='Active';});document.getElementById('sessionLabel').textContent=a.length>0?a[0].name:'No active session';}catch(e){}}})();
-  </script>
+  
+  // mobileMenuBtnWired
+  (function(){
+    var mobileBtn = document.getElementById('mobileMenuBtn');
+    var sidebar = document.querySelector('aside') || document.querySelector('.sidebar');
+    var overlay = document.getElementById('sidebarOverlay');
+    function openMobileSidebar(){ if(sidebar){ sidebar.classList.add('mobile-open'); } if(overlay){ overlay.classList.add('show'); } document.body.style.overflow='hidden'; }
+    function closeMobileSidebar(){ if(sidebar){ sidebar.classList.remove('mobile-open'); } if(overlay){ overlay.classList.remove('show'); } document.body.style.overflow=''; }
+    function toggleMobileSidebar(){ if(sidebar && sidebar.classList.contains('mobile-open')) closeMobileSidebar(); else openMobileSidebar(); }
+    if(mobileBtn){ mobileBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); toggleMobileSidebar(); }); }
+    if(overlay){ overlay.addEventListener('click', closeMobileSidebar); }
+    // close when clicking outside sidebar (on page side)
+    document.addEventListener('click', function(e){
+      if(window.innerWidth>768) return;
+      if(!sidebar || !sidebar.classList.contains('mobile-open')) return;
+      if(sidebar.contains(e.target)) return;
+      if(mobileBtn && mobileBtn.contains(e.target)) return;
+      closeMobileSidebar();
+    });
+    // also support touch
+    document.addEventListener('touchstart', function(e){
+      if(window.innerWidth>768) return;
+      if(!sidebar || !sidebar.classList.contains('mobile-open')) return;
+      if(sidebar.contains(e.target)) return;
+      if(mobileBtn && mobileBtn.contains(e.target)) return;
+      closeMobileSidebar();
+    }, {passive:true});
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMobileSidebar(); });
+    window.addEventListener('resize', function(){ if(window.innerWidth>768) closeMobileSidebar(); });
+    // close sidebar when a nav link is clicked on mobile
+    if(sidebar){ sidebar.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ if(window.innerWidth<=768) closeMobileSidebar(); }); }); }
+  })();
+</script>
 </body>
 </html>
 

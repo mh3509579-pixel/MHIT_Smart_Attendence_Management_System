@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Attendance | BANO QABIL</title>
+  <title>Attendance | MHIT</title>
   <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@700&family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
@@ -156,19 +156,55 @@ html { scroll-behavior:smooth; }
   aside { position: fixed; left: -260px; z-index: 50; transition: left 0.3s ease; }
   aside.mobile-open { left: 0; }
 }
+  
+    
+    /* mobile-top-bar-css */
+    .mobile-top-bar{ display:none; }
+    @media (max-width: 768px){
+      .mobile-top-bar{ position:fixed; top:0; left:0; right:0; height:56px; background:#ffffff; border-bottom:1px solid rgba(0,0,0,.08); display:flex; align-items:center; gap:12px; padding:0 14px; z-index:60; }
+      .dark-mode .mobile-top-bar{ background:#1a1a30; border-bottom-color:rgba(255,255,255,.08); }
+      #mobileMenuBtn{ width:40px; height:40px; border-radius:10px; border:1px solid rgba(0,0,0,.08); background:#f5f5f5; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; color:#131212; flex-shrink:0; }
+      .dark-mode #mobileMenuBtn{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.1); color:#fff; }
+      #mobileMenuBtn svg{ width:20px; height:20px; }
+      .mobile-top-title{ font-family:'Inter',sans-serif; font-size:14px; font-weight:600; color:#131212; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .dark-mode .mobile-top-title{ color:rgba(255,255,255,.9); }
+      /* hide old inline burger buttons in page headers on mobile */
+      #sidebarToggleBtn{ display:none !important; }
+      body{ padding-top:56px !important; }
+    }
+    /* mobile-menu-btn-fix */
+    @media (max-width: 768px){
+      #sidebarToggleBtn{ }
+  
+    /* mobile-sidebar-unify */
+    @media (max-width: 768px){
+      aside, .sidebar { position:fixed !important; left:-280px !important; top:0 !important; z-index:80 !important; height:100vh !important; width:260px !important; min-width:260px !important; transition:left .3s ease !important; overflow-y:auto !important; }
+      aside.mobile-open, .sidebar.mobile-open { left:0 !important; }
+      #sidebarOverlay{ z-index:70 !important; }
+      .mobile-top-bar{ z-index:75 !important; }
+      /* hide duplicate in-content burger buttons on mobile; top bar handles menu */
+      #sidebarToggleBtn{ display:none !important; }
+      main, .main-content, .flex-1{ width:100% !important; }
+    }
   </style>
 </head>
-<body>
+ <body>
+  <!-- Mobile Top Bar -->
+  <div id="mobileTopBar" class="mobile-top-bar">
+    <button id="mobileMenuBtn" type="button" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="mobile-top-title">Attendance - MHIT</span>
+  </div>
 <div class="min-h-screen w-full flex">
 
 <aside class="w-[220px] min-h-screen bg-[#131212] flex flex-col shrink-0">
   <div class="flex flex-col items-center gap-2 px-6 pt-8 pb-6 border-b border-white/10">
     <div class="w-16 h-16 md:w-[72px] md:h-[72px] relative shrink-0">
-      <img src="src/Images/b6992fb263e6ca7097b6bce9321d2927f95f139f.png" alt="Bano Qabil" class="absolute inset-0 w-full h-full object-contain">
+      <img src="src/Images/MHIT Attend Logo Duo.png" alt="MHIT Logo" class="absolute inset-0 w-full h-full object-contain">
     </div>
     <div class="text-center">
-      <p class="text-sm font-bold text-white leading-tight" style="font-family:'Ibarra Real Nova',serif">BANO QABIL</p>
-      <p class="text-[11px] text-white/50 leading-tight" style="font-family:'Inter',sans-serif">Attendance Management System</p>
+      <p class="text-sm font-bold text-white leading-tight" style="font-family: 'Inter', sans-serif">Smart Attendance Management System</p>
     </div>
   </div>
   <nav class="flex flex-col gap-1 px-3 py-6 flex-1">
@@ -185,7 +221,7 @@ html { scroll-behavior:smooth; }
     <div class="flex flex-col items-center pt-1">
       <div class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center mb-1.5"><svg class="w-3.5 h-3.5 text-white/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <p class="text-[12px] font-semibold text-white/60 tracking-wider uppercase" style="font-family:'Inter',sans-serif">Team E Project</p>
-      <p class="text-[9px] text-white/30 mt-0.5 tracking-wide" style="font-family:'Inter',sans-serif">Attendance Management System</p>
+      <p class="text-[9px] text-white/30 mt-0.5 tracking-wide" style="font-family:'Inter',sans-serif">Smart Attendance Management System</p>
     </div>
   </div>
 </aside>
@@ -528,22 +564,7 @@ document.getElementById('logoutBtn').addEventListener('click',function(){ window
 
 // SIDEBAR TOGGLE
 var sidebar=document.querySelector('aside'),overlay=document.getElementById('sidebarOverlay'),sidebarBtn=document.getElementById('sidebarToggleBtn');
-function toggleSidebarMobile(){sidebar.classList.toggle('mobile-open');overlay.classList.toggle('show');}
-function closeMobileSidebar(){sidebar.classList.remove('mobile-open');overlay.classList.remove('show');}
-if(sidebarBtn){sidebarBtn.addEventListener('click',function(){if(window.innerWidth<=768)toggleSidebarMobile();});sidebarBtn.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}});}
-if(overlay){overlay.addEventListener('click',closeMobileSidebar);}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&window.innerWidth<=768&&sidebar&&sidebar.classList.contains('mobile-open')){closeMobileSidebar();}});
-window.addEventListener('resize',function(){if(window.innerWidth>768&&sidebar){sidebar.classList.remove('mobile-open');if(overlay)overlay.classList.remove('show');}});
-
-// DARK MODE
-var toggleModeBtn=document.getElementById('toggleModeBtn'),modeIcon=document.getElementById('modeIcon');
-var isDark=localStorage.getItem('attendanceDarkMode')==='true';
-if(isDark){ modeIcon.className='fas fa-sun text-white text-lg'; document.body.classList.add('dark-mode'); }
-toggleModeBtn.addEventListener('click',function(){
-  isDark=!isDark; localStorage.setItem('attendanceDarkMode',isDark);
-  if(isDark){ modeIcon.className='fas fa-sun text-white text-lg'; document.body.classList.add('dark-mode'); }
-  else { modeIcon.className='fas fa-moon text-white text-lg'; document.body.classList.remove('dark-mode'); }
-});
+function toggleSidebarMobile(){ /* MOBILE_UNIFIED_NOOP */ var b=document.getElementById('mobileMenuBtn'); if(b) b.click(); });
 
 window.addEventListener('storage',function(e){
   if(e.key==='classesData'||e.key==='timetableData'||e.key==='studentsData'||e.key==='trainersData'){ populateClasses(); populateTrainers(); populateDayAndTimeFilters(currentClass); renderTable(); }
@@ -595,7 +616,14 @@ function exportExcel(){
 function exportPDF(){
   var disp=getDisplaySessions(),rows=generateExportRows();
   if(rows.length===0){ showToast('No data to export','info'); return; }
-  var h='<html><head><style>body{font-family:Arial,sans-serif;padding:20px}h2{text-align:center;margin-bottom:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:12px}th{background:#2563eb;color:white}</style></head><body>';
+  var h='<html><head><style>body{font-family:Arial,sans-serif;padding:20px}h2{text-align:center;margin-bottom:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:12px}th{background:#2563eb;color:white}</style></head> <body>
+  <!-- Mobile Top Bar -->
+  <div id="mobileTopBar" class="mobile-top-bar">
+    <button id="mobileMenuBtn" type="button" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="mobile-top-title">MHIT Smart Attendance</span>
+  </div>';
   h+='<h2>Attendance Report</h2>';
   h+='<table><thead><tr><th>Sr</th><th>Name</th><th>ID</th>';
   if(disp.length>0) h+='<th>P</th>';
@@ -610,6 +638,35 @@ function exportPDF(){
 // INIT
 document.getElementById('currentDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 loadSessions(); populateClasses(); populateTrainers(); populateDayAndTimeFilters('all'); renderTable(); syncActiveSessionBadge();
+
+  // mobileMenuBtnWired
+  (function(){
+    var mobileBtn = document.getElementById('mobileMenuBtn');
+    var sidebar = document.querySelector('aside') || document.querySelector('.sidebar');
+    var overlay = document.getElementById('sidebarOverlay');
+    function openMobileSidebar(){ if(sidebar){ sidebar.classList.add('mobile-open'); } if(overlay){ overlay.classList.add('show'); } document.body.style.overflow='hidden'; }
+    function closeMobileSidebar(){ if(sidebar){ sidebar.classList.remove('mobile-open'); } if(overlay){ overlay.classList.remove('show'); } document.body.style.overflow=''; }
+    function toggleMobileSidebar(){ if(sidebar && sidebar.classList.contains('mobile-open')) closeMobileSidebar(); else openMobileSidebar(); }
+    if(mobileBtn){ mobileBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); toggleMobileSidebar(); }); }
+    if(overlay){ overlay.addEventListener('click', closeMobileSidebar); }
+    document.addEventListener('click', function(e){
+      if(window.innerWidth>768) return;
+      if(!sidebar || !sidebar.classList.contains('mobile-open')) return;
+      if(sidebar.contains(e.target)) return;
+      if(mobileBtn && mobileBtn.contains(e.target)) return;
+      closeMobileSidebar();
+    });
+    document.addEventListener('touchstart', function(e){
+      if(window.innerWidth>768) return;
+      if(!sidebar || !sidebar.classList.contains('mobile-open')) return;
+      if(sidebar.contains(e.target)) return;
+      if(mobileBtn && mobileBtn.contains(e.target)) return;
+      closeMobileSidebar();
+    }, {passive:true});
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMobileSidebar(); });
+    window.addEventListener('resize', function(){ if(window.innerWidth>768) closeMobileSidebar(); });
+    if(sidebar){ sidebar.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ if(window.innerWidth<=768) closeMobileSidebar(); }); }); }
+  })();
 </script>
 </body>
 </html>

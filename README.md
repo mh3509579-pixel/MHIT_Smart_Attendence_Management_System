@@ -1,3 +1,23 @@
-Email for login is (www.nfrk@gmail.com)
+﻿# MHIT Attendance Management System
 
-password for login (nfrk123)
+## Login
+- Email: `www.nfrk@gmail.com`
+- Password: `nfrk123`
+
+## Run locally
+Requires [Node.js](https://nodejs.org/) installed.
+
+### Option 1 (Windows, easiest)
+Double-click `run-local.bat`, then open:
+`http://localhost:8000/index.html`
+
+### Option 2 (PowerShell)
+```powershell
+.\run-local.ps1
+```
+
+### Option 3 (manual)
+```powershell
+node server.js
+```
+Then open `http://localhost:8000/index.html`
