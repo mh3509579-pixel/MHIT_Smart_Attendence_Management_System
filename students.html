@@ -543,11 +543,15 @@
         </div>
         <div>
           <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Time</label>
-          <input id="inputTime" type="text" placeholder="e.g. 10:00 AM - 12:00 PM" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+          <select id="inputTime" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+            <option value="">Select Time</option>
+          </select>
         </div>
         <div>
           <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Day</label>
-          <input id="inputDay" type="text" placeholder="e.g. Monday, Wednesday" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif" />
+          <select id="inputDay" required class="w-full px-4 py-2.5 rounded-xl border border-black/10 bg-white text-sm text-black outline-none focus:border-black/30 transition-all" style="font-family: 'Inter', sans-serif">
+            <option value="">Select Day</option>
+          </select>
         </div>
         <div>
           <label class="text-sm font-medium text-black/70 mb-1.5 block" style="font-family: 'Inter', sans-serif">Subject</label>
@@ -582,37 +586,6 @@
     // ============================================================
     // DATA LAYER
     // ============================================================
-    var DEFAULT_STUDENTS = [
-      { name: 'Hamza Ali', id: '615123', day: 'Mon-Tue', time: '8:00-10:00 AM', subject: 'Graphic Designing', gender: 'Male', contact: '0300-1234567' },
-      { name: 'Usman Ali', id: '615124', day: 'Wed-Thu', time: '10:00-12:00 AM', subject: 'Frontend Development', gender: 'Male', contact: '0301-2345678' },
-      { name: 'Ahmad', id: '615125', day: 'Sat-Sun', time: '12:00-2:00 PM', subject: 'Backend Development', gender: 'Male', contact: '0302-3456789' },
-      { name: 'Mazhar', id: '615126', day: 'Mon-Tue', time: '2:00-4:00 PM', subject: 'UI UX Design', gender: 'Male', contact: '0303-4567890' },
-      { name: 'Kumail', id: '615127', day: 'Wed-Thu', time: '8:00-10:00 AM', subject: 'Flutter', gender: 'Male', contact: '0304-5678901' },
-      { name: 'Aayan', id: '615128', day: 'Sat-Sun', time: '10:00-12:00 AM', subject: 'React JS', gender: 'Male', contact: '0305-6789012' },
-      { name: 'Asghar', id: '615129', day: 'Mon-Tue', time: '12:00-2:00 PM', subject: 'Graphic Designing', gender: 'Male', contact: '0306-7890123' },
-      { name: 'Aslam', id: '615130', day: 'Wed-Thu', time: '2:00-4:00 PM', subject: 'Frontend Development', gender: 'Male', contact: '0307-8901234' },
-      { name: 'Mehmood', id: '615131', day: 'Sat-Sun', time: '8:00-10:00 AM', subject: 'Backend Development', gender: 'Male', contact: '0308-9012345' },
-      { name: 'Azhar', id: '615132', day: 'Mon-Tue', time: '10:00-12:00 AM', subject: 'UI UX Design', gender: 'Male', contact: '0309-0123456' },
-      { name: 'Annas', id: '615133', day: 'Wed-Thu', time: '12:00-2:00 PM', subject: 'Flutter', gender: 'Male', contact: '0310-1234567' },
-      { name: 'Abdullah', id: '615134', day: 'Sat-Sun', time: '2:00-4:00 PM', subject: 'React JS', gender: 'Male', contact: '0311-2345678' },
-      { name: 'Ali', id: '615135', day: 'Mon-Tue', time: '8:00-10:00 AM', subject: 'Graphic Designing', gender: 'Male', contact: '0312-3456789' },
-      { name: 'Fatima', id: '615136', day: 'Wed-Thu', time: '10:00-12:00 AM', subject: 'Frontend Development', gender: 'Female', contact: '0313-4567890' },
-      { name: 'Ayesha', id: '615137', day: 'Sat-Sun', time: '12:00-2:00 PM', subject: 'Backend Development', gender: 'Female', contact: '0314-5678901' },
-      { name: 'Zainab', id: '615138', day: 'Mon-Tue', time: '2:00-4:00 PM', subject: 'UI UX Design', gender: 'Female', contact: '0315-6789012' },
-      { name: 'Hassan', id: '615139', day: 'Wed-Thu', time: '8:00-10:00 AM', subject: 'Flutter', gender: 'Male', contact: '0316-7890123' },
-      { name: 'Hussain', id: '615140', day: 'Sat-Sun', time: '10:00-12:00 AM', subject: 'React JS', gender: 'Male', contact: '0317-8901234' },
-      { name: 'Bilal', id: '615141', day: 'Mon-Tue', time: '12:00-2:00 PM', subject: 'Graphic Designing', gender: 'Male', contact: '0318-9012345' },
-      { name: 'Umar', id: '615142', day: 'Wed-Thu', time: '2:00-4:00 PM', subject: 'Frontend Development', gender: 'Male', contact: '0319-0123456' },
-      { name: 'Sara', id: '615143', day: 'Sat-Sun', time: '8:00-10:00 AM', subject: 'Backend Development', gender: 'Female', contact: '0320-1234567' },
-      { name: 'Hira', id: '615144', day: 'Mon-Tue', time: '10:00-12:00 AM', subject: 'UI UX Design', gender: 'Female', contact: '0321-2345678' },
-      { name: 'Mahnoor', id: '615145', day: 'Wed-Thu', time: '12:00-2:00 PM', subject: 'Flutter', gender: 'Female', contact: '0322-3456789' },
-      { name: 'Taha', id: '615146', day: 'Sat-Sun', time: '2:00-4:00 PM', subject: 'React JS', gender: 'Male', contact: '0323-4567890' },
-      { name: 'Rayan', id: '615147', day: 'Mon-Tue', time: '8:00-10:00 AM', subject: 'Graphic Designing', gender: 'Male', contact: '0324-5678901' },
-      { name: 'Ibrahim', id: '615148', day: 'Wed-Thu', time: '10:00-12:00 AM', subject: 'Frontend Development', gender: 'Male', contact: '0325-6789012' },
-      { name: 'Zara', id: '615149', day: 'Sat-Sun', time: '12:00-2:00 PM', subject: 'Backend Development', gender: 'Female', contact: '0326-7890123' },
-      { name: 'Eman', id: '615150', day: 'Mon-Tue', time: '2:00-4:00 PM', subject: 'UI UX Design', gender: 'Female', contact: '0327-8901234' },
-    ];
-
     var studentsData = [];
     var filteredStudents = [];
     var currentPage = 1;
@@ -624,8 +597,14 @@
 
     function loadStudents() {
       var raw = localStorage.getItem('studentsData');
-      if (raw) { studentsData = JSON.parse(raw); }
-      else { studentsData = DEFAULT_STUDENTS.map(function(s){return Object.assign({},s);}); saveStudents(); }
+      studentsData = raw ? JSON.parse(raw) : [];
+      // One-time removal of the old built-in demo students (ids 615123-615150).
+      if (studentsData.length === 28 &&
+          studentsData[0] && studentsData[0].id === '615123' && studentsData[0].name === 'Hamza Ali' &&
+          studentsData[27] && studentsData[27].id === '615150') {
+        studentsData = [];
+        localStorage.setItem('studentsData', JSON.stringify(studentsData));
+      }
       filteredStudents = [].concat(studentsData);
     }
     function saveStudents() { localStorage.setItem('studentsData', JSON.stringify(studentsData)); }
@@ -735,18 +714,94 @@
       });
     }
 
-    function populateSubjectDropdown() {
-      var classes = [];
-      try { classes = JSON.parse(localStorage.getItem('classesData')) || []; } catch(e) {}
-      var sel = document.getElementById('inputSubject');
-      sel.innerHTML = '<option value="">Select Subject/Class</option>';
-      for (var i = 0; i < classes.length; i++) {
+    var STUDENT_DAY_LABELS = {
+      'monday-tuesday': 'Monday - Tuesday',
+      'wednesday-thursday': 'Wednesday - Thursday',
+      'saturday-sunday': 'Saturday - Sunday'
+    };
+
+    function loadClassesForStudents() {
+      try { return JSON.parse(localStorage.getItem('classesData')) || []; } catch(e) { return []; }
+    }
+
+    function loadTimetableForStudents() {
+      try { return JSON.parse(localStorage.getItem('timetableData')) || []; } catch(e) { return []; }
+    }
+
+    function fillStudentSelect(id, values, placeholder) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      var prev = sel.value;
+      sel.innerHTML = '<option value="">' + placeholder + '</option>';
+      var seen = {};
+      values.forEach(function(v) {
+        if (!v || seen[v]) return;
+        seen[v] = true;
         var opt = document.createElement('option');
-        opt.value = classes[i].name;
-        opt.textContent = classes[i].name;
+        opt.value = opt.textContent = v;
         sel.appendChild(opt);
+      });
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === prev) { sel.value = prev; break; }
       }
     }
+
+    function setStudentSelectValue(id, value) {
+      var sel = document.getElementById(id);
+      if (!sel) return;
+      value = value || '';
+      var found = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === value) { found = true; break; }
+      }
+      if (!found && value) {
+        var opt = document.createElement('option');
+        opt.value = opt.textContent = value;
+        sel.appendChild(opt);
+      }
+      sel.value = value;
+    }
+
+    // Subject, Time and Day come from the timetable / classes and always refresh.
+    function populateStudentDropdowns() {
+      var classes = loadClassesForStudents();
+      var slots = loadTimetableForStudents();
+      var subjects = {}, times = {}, days = {};
+      classes.forEach(function(c) {
+        if (c.name) subjects[c.name] = true;
+        if (c.time) times[c.time] = true;
+        if (c.day) days[c.day] = true;
+      });
+      slots.forEach(function(s) {
+        if (s.subject) subjects[s.subject] = true;
+        if (s.time) times[s.time] = true;
+        if (s.day) days[STUDENT_DAY_LABELS[s.day] || s.day] = true;
+      });
+      fillStudentSelect('inputSubject', Object.keys(subjects).sort(), 'Select Subject/Class');
+      fillStudentSelect('inputTime', Object.keys(times).sort(), 'Select Time');
+      fillStudentSelect('inputDay', Object.keys(days).sort(), 'Select Day');
+    }
+
+    function autoFillStudentFromSubject() {
+      var subject = document.getElementById('inputSubject').value;
+      if (!subject) return;
+      var classes = loadClassesForStudents();
+      var match = null;
+      for (var i = 0; i < classes.length; i++) {
+        if (classes[i].name === subject) { match = classes[i]; break; }
+      }
+      if (!match) {
+        var slots = loadTimetableForStudents();
+        for (var j = 0; j < slots.length; j++) {
+          if (slots[j].subject === subject) { match = slots[j]; break; }
+        }
+      }
+      if (!match) return;
+      if (match.time) setStudentSelectValue('inputTime', match.time);
+      if (match.day) setStudentSelectValue('inputDay', STUDENT_DAY_LABELS[match.day] || match.day);
+    }
+
+    document.getElementById('inputSubject').addEventListener('change', autoFillStudentFromSubject);
 
     var addStudentBtn = document.getElementById('addStudentBtn');
     var closeModalBtn = document.getElementById('closeModalBtn');
@@ -757,7 +812,7 @@
     addStudentBtn.addEventListener('click', function () {
       editingIndex = -1;
       document.getElementById('studentForm').reset();
-      populateSubjectDropdown();
+      populateStudentDropdowns();
       submitBtn.textContent = 'Add Student'; modalTitle.textContent = 'Add New Student';
       modalOverlay.classList.add('show');
     });
@@ -792,12 +847,12 @@
         var idx = parseInt(btn.getAttribute('data-idx'));
         var s = filteredStudents[idx];
         editingIndex = studentsData.indexOf(s);
-        populateSubjectDropdown();
+        populateStudentDropdowns();
         document.getElementById('inputStudentName').value = s.name;
         document.getElementById('inputStudentId').value = s.id;
-        document.getElementById('inputDay').value = s.day;
-        document.getElementById('inputTime').value = s.time;
-        document.getElementById('inputSubject').value = s.subject;
+        setStudentSelectValue('inputDay', s.day);
+        setStudentSelectValue('inputTime', s.time);
+        setStudentSelectValue('inputSubject', s.subject);
         document.getElementById('inputGender').value = s.gender;
         document.getElementById('inputContact').value = s.contact;
         submitBtn.textContent = 'Update Student'; modalTitle.textContent = 'Edit Student';
@@ -1003,12 +1058,12 @@
         var idx = parseInt(btn.getAttribute('data-idx'));
         var s = filteredStudents[idx];
         editingIndex = studentsData.indexOf(s);
-        populateSubjectDropdown();
+        populateStudentDropdowns();
         document.getElementById('inputStudentName').value = s.name;
         document.getElementById('inputStudentId').value = s.id;
-        document.getElementById('inputDay').value = s.day;
-        document.getElementById('inputTime').value = s.time;
-        document.getElementById('inputSubject').value = s.subject;
+        setStudentSelectValue('inputDay', s.day);
+        setStudentSelectValue('inputTime', s.time);
+        setStudentSelectValue('inputSubject', s.subject);
         document.getElementById('inputGender').value = s.gender;
         document.getElementById('inputContact').value = s.contact;
         submitBtn.textContent = 'Update Student'; modalTitle.textContent = 'Edit Student';

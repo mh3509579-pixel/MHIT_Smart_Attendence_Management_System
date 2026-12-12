@@ -244,7 +244,9 @@ html { scroll-behavior:smooth; }
       <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
     </svg>
     <button id="toggleModeBtn" class="w-9 h-9 md:w-[40px] md:h-[40px] rounded-full bg-[#131212] flex items-center justify-center hover:opacity-80 transition-all cursor-pointer" aria-label="Toggle dark mode">
-      <i id="modeIcon" class="fas fa-moon text-white text-base md:text-lg"></i>
+      <svg id="modeIcon" class="w-[18px] h-[18px] md:w-[22px] md:h-[22px]" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+      </svg>
     </button>
     <div class="flex items-center gap-1.5">
       <svg class="w-3 h-3 md:w-4 md:h-4 text-[#131212]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -347,13 +349,33 @@ function loadTimetable(){ try { return JSON.parse(localStorage.getItem('timetabl
 function loadSessions(){ try { var raw=localStorage.getItem('attendanceSessions'); sessions=raw?JSON.parse(raw):[]; } catch(e){ sessions=[]; } }
 function saveSessions(){ localStorage.setItem('attendanceSessions',JSON.stringify(sessions)); }
 function loadTrainers(){ try { var raw=localStorage.getItem('trainersData'); return raw?JSON.parse(raw):[]; } catch(e){ return []; } }
-function getDateStr(){ var d=new Date(); return d.toISOString().split('T')[0]; }
-function getDateForDay(dayName){ var dayMap={sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6}; var target=dayMap[dayName]; if(target===undefined) return getDateStr(); var d=new Date(); var diff=target-d.getDay(); if(diff<0) diff+=7; d.setDate(d.getDate()+diff); return d.toISOString().split('T')[0]; }
+function loadClassesData(){ try { var raw=localStorage.getItem('classesData'); return raw?JSON.parse(raw):[]; } catch(e){ return []; } }
+function dayKeyFromVal(val){
+  if(!val) return '';
+  var v=String(val).trim().toLowerCase();
+  if(TIMETABLE_BLOCK_DAYS[v]) return v;
+  for(var k in DAY_LABELS_BLOCK){ if(DAY_LABELS_BLOCK[k].toLowerCase()===v) return k; }
+  if(v==='monday'||v==='tuesday') return 'monday-tuesday';
+  if(v==='wednesday'||v==='thursday') return 'wednesday-thursday';
+  if(v==='saturday'||v==='sunday') return 'saturday-sunday';
+  return v;
+}
+function subjectsForTrainer(name){
+  var subs={}; if(!name) return subs;
+  loadTimetable().forEach(function(s){ if(s.trainer===name&&(s.subject||s['class'])) subs[s.subject||s['class']]=true; });
+  loadClassesData().forEach(function(c){ if(c.trainer===name&&c.name) subs[c.name]=true; });
+  return subs;
+}
+function getDateStr(){ var d=new Date(); var m=('0'+(d.getMonth()+1)).slice(-2); var day=('0'+d.getDate()).slice(-2); return d.getFullYear()+'-'+m+'-'+day; }
 
 function getDisplaySessions(){
   var DAY_ORDER={sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6};
   return sessions.filter(function(s){
-    return (currentDay==='all'||s.day===currentDay)&&(currentTime==='all'||s.time===currentTime)&&(currentClass==='all'||s.class===currentClass);
+    var dayMatch=currentDay==='all'||s.day===currentDay||s.block===currentDay;
+    if(!dayMatch&&TIMETABLE_BLOCK_DAYS[currentDay]) dayMatch=TIMETABLE_BLOCK_DAYS[currentDay].indexOf(s.day)!==-1;
+    var classMatch=currentClass==='all'||!s.class||s['class']==='all'||s['class']===currentClass;
+    var trainerMatch=currentTrainer==='all'||!s.trainer||s.trainer==='all'||s.trainer===currentTrainer;
+    return dayMatch&&(currentTime==='all'||s.time===currentTime)&&classMatch&&trainerMatch;
   }).sort(function(a,b){
     if(a.date!==b.date) return b.date.localeCompare(a.date);
     return (DAY_ORDER[a.day]||0)-(DAY_ORDER[b.day]||0);
@@ -430,9 +452,11 @@ function esc(str){ var d=document.createElement('div'); d.appendChild(document.c
 
 function applyFilters(){
   var students=loadStudents(); filteredStudents=[].concat(students);
-  if(currentClass&&currentClass!=='all') filteredStudents=filteredStudents.filter(function(s){ return s.subject===currentClass||s.class===currentClass; });
-  if(currentTrainer&&currentTrainer!=='all') filteredStudents=filteredStudents.filter(function(s){ return s.trainer===currentTrainer; });
-  if(searchQuery){ var q=searchQuery.toLowerCase(); filteredStudents=filteredStudents.filter(function(s){ return s.name.toLowerCase().indexOf(q)!==-1||s.id.toLowerCase().indexOf(q)!==-1||(s.subject||'').toLowerCase().indexOf(q)!==-1||(s.contact||'').toLowerCase().indexOf(q)!==-1; }); }
+  if(currentClass&&currentClass!=='all') filteredStudents=filteredStudents.filter(function(s){ return s.subject===currentClass||s['class']===currentClass; });
+  if(currentTrainer&&currentTrainer!=='all'){ var subs=subjectsForTrainer(currentTrainer); filteredStudents=filteredStudents.filter(function(s){ return s.trainer===currentTrainer||(s.subject&&subs[s.subject]); }); }
+  if(currentDay&&currentDay!=='all') filteredStudents=filteredStudents.filter(function(s){ return dayKeyFromVal(s.day)===currentDay; });
+  if(currentTime&&currentTime!=='all') filteredStudents=filteredStudents.filter(function(s){ return s.time===currentTime; });
+  if(searchQuery){ var q=searchQuery.toLowerCase(); filteredStudents=filteredStudents.filter(function(s){ return (s.name||'').toLowerCase().indexOf(q)!==-1||(s.id||'').toLowerCase().indexOf(q)!==-1||(s.subject||'').toLowerCase().indexOf(q)!==-1||(s.contact||'').toLowerCase().indexOf(q)!==-1||(s.day||'').toLowerCase().indexOf(q)!==-1||(s.time||'').toLowerCase().indexOf(q)!==-1; }); }
   if(statusFilter&&statusFilter!=='all') filteredStudents=filteredStudents.filter(function(s){ var am=true; for(var d=0;d<sessions.length;d++){ var val=sessions[d].records[s.id]||'P'; if(statusFilter==='present'&&val!=='P'){ am=false;break; } if(statusFilter==='absent'&&val!=='A'){ am=false;break; } if(statusFilter==='late'&&val!=='L'){ am=false;break; } } return am; });
 }
 
@@ -446,22 +470,51 @@ function handleAttClick(e){
 }
 
 function toggleAttendanceSession(){
+  if(attSessionActive){
+    var actRaw=localStorage.getItem('activeAttSession');
+    if(actRaw){ try { var act=JSON.parse(actRaw); if(act&&act.active&&act.date&&act.date!==getDateStr()){ attSessionActive=false; localStorage.removeItem('activeAttSession'); } } catch(e){} }
+  }
   if(!attSessionActive){
+    if(currentClass==='all'){ showToast('Please select a class first, then start attendance.','error'); return; }
     var day=currentDay,time=currentTime;
-    if(day==='all'||time==='all'){ alert('Please select a specific Day and Time from the filters first.'); return; }
-    var blockDays=TIMETABLE_BLOCK_DAYS[day]; if(!blockDays){ alert('Invalid day block selected.'); return; }
-    var students=loadStudents(),filtered=[].concat(students);
-    if(currentClass!=='all') filtered=filtered.filter(function(s){ return s.subject===currentClass||s.class===currentClass; });
-    if(currentTrainer!=='all') filtered=filtered.filter(function(s){ return s.trainer===currentTrainer; });
-    var sc=0; blockDays.forEach(function(td){ var rec={}; filtered.forEach(function(s){ rec[s.id]='P'; }); sessions.push({id:'att_'+Date.now()+'_'+sc,date:getDateForDay(td),day:td,time:time,class:currentClass,records:rec}); sc++; });
-    saveSessions();
+    if(day==='all'||time==='all'){
+      var blocks={},times={};
+      loadTimetable().forEach(function(s){ if(s.subject===currentClass||s['class']===currentClass){ var k=dayKeyFromVal(s.day); if(k) blocks[k]=true; if(s.time) times[s.time]=true; } });
+      loadClassesData().forEach(function(c){ if(c.name===currentClass){ var k=dayKeyFromVal(c.day); if(k) blocks[k]=true; if(c.time) times[c.time]=true; } });
+      var bkeys=Object.keys(blocks);
+      if(day==='all'&&bkeys.length===1) day=bkeys[0];
+      var tkeys=Object.keys(times);
+      if(time==='all'&&tkeys.length===1) time=tkeys[0];
+    }
+    if(day==='all'){ showToast('Please select a day block for '+currentClass+'.','error'); return; }
+    if(time==='all'){ showToast('Please select a time for '+currentClass+'.','error'); return; }
+    var blockDays=TIMETABLE_BLOCK_DAYS[day]||[day];
+    var todayK=DAY_NAMES[new Date().getDay()];
+    if(blockDays.indexOf(todayK)===-1){
+      var sched=blockDays.map(function(d){ return DAY_FULL[d]||d; }).join(' & ');
+      showToast(currentClass+' is scheduled on '+sched+'. Today is '+(DAY_FULL[todayK]||todayK)+', so attendance cannot be started today.','error');
+      return;
+    }
+    currentDay=day; currentTime=time;
+    applyFilters();
+    var filtered=[].concat(filteredStudents);
+    if(filtered.length===0){ showToast('No students found for '+currentClass+' with the selected filters.','error'); return; }
+    var today=getDateStr(),existing=null;
+    for(var i=0;i<sessions.length;i++){ var sn=sessions[i]; if(sn.day===todayK&&sn.time===time&&(sn['class']||'all')===currentClass&&sn.date===today){ existing=sn; break; } }
+    if(!existing){
+      var rec={}; filtered.forEach(function(st){ rec[st.id]='P'; });
+      sessions.push({id:'att_'+Date.now(),date:today,day:todayK,block:day,time:time,'class':currentClass,trainer:currentTrainer,records:rec});
+      saveSessions();
+      showToast('Attendance column added for '+currentClass+' - '+(DAY_FULL[todayK]||todayK)+' '+time+'.','success');
+    } else {
+      showToast('Attendance for '+currentClass+' - '+(DAY_FULL[todayK]||todayK)+' '+time+' already exists. Existing data kept.','info');
+    }
     attSessionActive=true;
     document.getElementById('startAttBtn').innerHTML='<i class="fas fa-stop"></i> Stop Attendance';
     document.getElementById('startAttBtn').className='attendance-btn danger';
     document.getElementById('sessionBadge').className='session-badge active';
     document.getElementById('sessionBadge').innerHTML='<i class="fas fa-circle" style="font-size:8px"></i> Session Active';
-    localStorage.setItem('activeAttSession',JSON.stringify({active:true,day:day,time:time,date:getDateStr(),label:(DAY_LABELS_BLOCK[day]||day)+' '+time+' ('+sc+' days)'}));
-    showToast('Sessions started for '+sc+' day(s) in '+(DAY_LABELS_BLOCK[day]||day)+' block at '+time,'success');
+    localStorage.setItem('activeAttSession',JSON.stringify({active:true,day:day,time:time,'class':currentClass,trainer:currentTrainer,date:today,label:currentClass+' - '+(DAY_FULL[todayK]||todayK)+' '+time}));
   } else {
     attSessionActive=false;
     document.getElementById('startAttBtn').innerHTML='<i class="fas fa-play"></i> Start Attendance';
@@ -471,7 +524,36 @@ function toggleAttendanceSession(){
     localStorage.removeItem('activeAttSession');
     showToast('Attendance session ended.','info');
   }
+  var df=document.getElementById('dayFilter'); if(df) df.value=currentDay;
+  var timf=document.getElementById('timeFilter'); if(timf) timf.value=currentTime;
   syncActiveSessionBadge(); renderTable();
+}
+
+function updateSessionLabel(){
+  var el=document.getElementById('sessionLabel'); if(!el) return;
+  var name='No active session',raw=localStorage.getItem('studySessions');
+  if(raw){ try { var arr=JSON.parse(raw); var act=arr.filter(function(x){ return x.status==='Active'; }); if(act.length>0) name=act[0].name; } catch(e){} }
+  el.textContent=name;
+}
+
+function restoreAttendanceSession(){
+  var raw=localStorage.getItem('activeAttSession'); if(!raw) return;
+  var s=null; try { s=JSON.parse(raw); } catch(e){ return; }
+  if(!s||!s.active) return;
+  if(s.date&&s.date!==getDateStr()){ localStorage.removeItem('activeAttSession'); return; }
+  attSessionActive=true;
+  var btn=document.getElementById('startAttBtn');
+  if(btn){ btn.innerHTML='<i class="fas fa-stop"></i> Stop Attendance'; btn.className='attendance-btn danger'; }
+  var badge=document.getElementById('sessionBadge');
+  if(badge){ badge.className='session-badge active'; badge.innerHTML='<i class="fas fa-circle" style="font-size:8px"></i> Session Active'; }
+  if(s['class']!==undefined) currentClass=s['class']||'all';
+  if(s.trainer!==undefined) currentTrainer=s.trainer||'all';
+  if(s.day) currentDay=s.day;
+  if(s.time) currentTime=s.time;
+  var cf=document.getElementById('classFilter'); if(cf&&currentClass!=='all') cf.value=currentClass;
+  var tf=document.getElementById('trainerFilter'); if(tf&&currentTrainer!=='all') tf.value=currentTrainer;
+  var df=document.getElementById('dayFilter'); if(df&&currentDay!=='all') df.value=currentDay;
+  var timf=document.getElementById('timeFilter'); if(timf&&currentTime!=='all') timf.value=currentTime;
 }
 
 function syncActiveSessionBadge(){
@@ -479,8 +561,6 @@ function syncActiveSessionBadge(){
   if(d){ try { var s=JSON.parse(d); if(s.active){ b.textContent=s.label; b.classList.remove('hidden'); return; } } catch(e){} }
   b.classList.add('hidden');
 }
-
-var d=localStorage.getItem('studySessions');if(d){try{var s=JSON.parse(d);var a=s.filter(function(x){return x.status==='Active';});document.getElementById('sessionLabel').textContent=a.length>0?a[0].name:'No active session';}catch(e){}}
 
 function markAllPresent(){
   var disp=getDisplaySessions();
@@ -509,42 +589,160 @@ function showModal(msg,sub,icon,callback){
 }
 
 function populateClasses(){
-  var classes=[]; try { classes=JSON.parse(localStorage.getItem('classesData'))||[]; } catch(e){}
-  var select=document.getElementById('classFilter'); select.innerHTML='<option value="all">All Classes</option>';
-  for(var j=0;j<classes.length;j++){ var opt=document.createElement('option'); opt.value=classes[j].name; opt.textContent=classes[j].name; select.appendChild(opt); }
+  var classes=loadClassesData(),slots=loadTimetable(),students=loadStudents();
+  var names={};
+  classes.forEach(function(c){ if(c.name) names[c.name]=true; });
+  slots.forEach(function(s){ if(s.subject) names[s.subject]=true; if(s['class']) names[s['class']]=true; });
+  students.forEach(function(s){ if(s.subject) names[s.subject]=true; });
+  var sorted=Object.keys(names).sort();
+  var select=document.getElementById('classFilter'),prev=currentClass;
+  select.innerHTML='<option value="all">All Classes</option>';
+  for(var j=0;j<sorted.length;j++){ var opt=document.createElement('option'); opt.value=sorted[j]; opt.textContent=sorted[j]; select.appendChild(opt); }
+  if(prev&&prev!=='all'&&names[prev]) select.value=prev; else { currentClass='all'; select.value='all'; }
 }
 function populateTrainers(){
-  var trainers=[]; try { trainers=JSON.parse(localStorage.getItem('trainersData'))||[]; } catch(e){}
-  var students=loadStudents();
+  var trainers=loadTrainers(),classes=loadClassesData(),slots=loadTimetable(),students=loadStudents();
   var names={};
   for(var j=0;j<trainers.length;j++) if(trainers[j].name) names[trainers[j].name]=true;
+  classes.forEach(function(c){ if(c.trainer) names[c.trainer]=true; });
+  slots.forEach(function(s){ if(s.trainer) names[s.trainer]=true; });
   for(var j=0;j<students.length;j++) if(students[j].trainer) names[students[j].trainer]=true;
   var sorted=Object.keys(names).sort();
-  var select=document.getElementById('trainerFilter'); select.innerHTML='<option value="all">All Trainers</option>';
+  var select=document.getElementById('trainerFilter'),prev=currentTrainer;
+  select.innerHTML='<option value="all">All Trainers</option>';
   for(var j=0;j<sorted.length;j++){ var opt=document.createElement('option'); opt.value=sorted[j]; opt.textContent=sorted[j]; select.appendChild(opt); }
+  if(prev&&prev!=='all'&&names[prev]) select.value=prev; else { currentTrainer='all'; select.value='all'; }
 }
 
 function populateDayAndTimeFilters(selClass){
-  var slots=loadTimetable();
-  if(selClass&&selClass!=='all') slots=slots.filter(function(s){ return s['class']===selClass; });
-  var daySelect=document.getElementById('dayFilter'),timeSelect=document.getElementById('timeFilter');
-  daySelect.innerHTML='<option value="all">All Days</option>'; timeSelect.innerHTML='<option value="all">All Times</option>';
+  var slots=loadTimetable(),classes=loadClassesData(),students=loadStudents();
+  var scoped=(selClass&&selClass!=='all');
   var days={},times={};
-  slots.forEach(function(s){ if(s.day) days[s.day]=DAY_LABELS_BLOCK[s.day]||s.day; if(s.time) times[s.time]=true; });
+  slots.forEach(function(s){
+    if(scoped&&!(s.subject===selClass||s['class']===selClass)) return;
+    var k=dayKeyFromVal(s.day); if(k) days[k]=DAY_LABELS_BLOCK[k]||s.day;
+    if(s.time) times[s.time]=true;
+  });
+  if(scoped){
+    var cls=null; for(var i=0;i<classes.length;i++){ if(classes[i].name===selClass){ cls=classes[i]; break; } }
+    if(cls){ var ck=dayKeyFromVal(cls.day); if(ck) days[ck]=DAY_LABELS_BLOCK[ck]||cls.day; if(cls.time) times[cls.time]=true; }
+    students.forEach(function(st){ if(st.subject!==selClass) return; var k=dayKeyFromVal(st.day); if(k) days[k]=DAY_LABELS_BLOCK[k]||st.day; if(st.time) times[st.time]=true; });
+  } else {
+    classes.forEach(function(cls){ var ck=dayKeyFromVal(cls.day); if(ck) days[ck]=DAY_LABELS_BLOCK[ck]||cls.day; if(cls.time) times[cls.time]=true; });
+    students.forEach(function(st){ var k=dayKeyFromVal(st.day); if(k) days[k]=DAY_LABELS_BLOCK[k]||st.day; if(st.time) times[st.time]=true; });
+  }
+  var daySelect=document.getElementById('dayFilter'),timeSelect=document.getElementById('timeFilter');
+  var prevDay=currentDay,prevTime=currentTime;
+  daySelect.innerHTML='<option value="all">All Days</option>'; timeSelect.innerHTML='<option value="all">All Times</option>';
   Object.keys(days).sort().forEach(function(d){ var opt=document.createElement('option'); opt.value=d; opt.textContent=days[d]; daySelect.appendChild(opt); });
   Object.keys(times).sort().forEach(function(t){ var opt=document.createElement('option'); opt.value=t; opt.textContent=t; timeSelect.appendChild(opt); });
-  if(selClass&&selClass!=='all'&&Object.keys(days).length>0){ daySelect.value=Object.keys(days).sort()[0]; currentDay=daySelect.value; if(Object.keys(times).length>0){ timeSelect.value=Object.keys(times).sort()[0]; currentTime=timeSelect.value; } }
-  else { currentDay='all'; currentTime='all'; }
+  if(prevDay&&prevDay!=='all'&&days[prevDay]){ daySelect.value=prevDay; currentDay=prevDay; } else { daySelect.value='all'; currentDay='all'; }
+  if(prevTime&&prevTime!=='all'&&times[prevTime]){ timeSelect.value=prevTime; currentTime=prevTime; } else { timeSelect.value='all'; currentTime='all'; }
+}
+
+function refreshFilters(){ populateClasses(); populateTrainers(); populateDayAndTimeFilters(currentClass); }
+
+function unionSubjects(){
+  var o={};
+  loadTimetable().forEach(function(s){ if(s.subject)o[s.subject]=true; if(s['class'])o[s['class']]=true; });
+  loadClassesData().forEach(function(c){ if(c.name)o[c.name]=true; });
+  loadStudents().forEach(function(s){ if(s.subject)o[s.subject]=true; });
+  return Object.keys(o).sort();
+}
+function unionTrainers(){
+  var o={};
+  loadTimetable().forEach(function(s){ if(s.trainer)o[s.trainer]=true; });
+  loadClassesData().forEach(function(c){ if(c.trainer)o[c.trainer]=true; });
+  loadTrainers().forEach(function(t){ if(t.name)o[t.name]=true; });
+  loadStudents().forEach(function(s){ if(s.trainer)o[s.trainer]=true; });
+  return Object.keys(o).sort();
+}
+function unionDays(){
+  var o={};
+  loadTimetable().forEach(function(s){ var k=dayKeyFromVal(s.day); if(k)o[k]=true; });
+  loadClassesData().forEach(function(c){ var k=dayKeyFromVal(c.day); if(k)o[k]=true; });
+  loadStudents().forEach(function(s){ var k=dayKeyFromVal(s.day); if(k)o[k]=true; });
+  return Object.keys(o).sort();
+}
+function unionTimes(){
+  var o={};
+  loadTimetable().forEach(function(s){ if(s.time)o[s.time]=true; });
+  loadClassesData().forEach(function(c){ if(c.time)o[c.time]=true; });
+  loadStudents().forEach(function(s){ if(s.time)o[s.time]=true; });
+  return Object.keys(o).sort();
+}
+function filtUnique(slots,key){
+  var o={};
+  slots.forEach(function(s){
+    var v=(key==='subject')?(s.subject||s['class']):(key==='day'?dayKeyFromVal(s.day):s[key]);
+    if(v)o[v]=true;
+  });
+  return Object.keys(o);
+}
+function setDimValue(dim,val){
+  if(dim==='subject')currentClass=val;
+  else if(dim==='trainer')currentTrainer=val;
+  else if(dim==='day')currentDay=val;
+  else if(dim==='time')currentTime=val;
+}
+function fillFilterSelect(id,values,allText){
+  var sel=document.getElementById(id); if(!sel) return;
+  sel.innerHTML='';
+  var all=document.createElement('option'); all.value='all'; all.textContent=allText; sel.appendChild(all);
+  values.forEach(function(v){ var o=document.createElement('option'); o.value=v; o.textContent=(id==='dayFilter')?(DAY_LABELS_BLOCK[v]||v):v; sel.appendChild(o); });
+}
+function slotMatchesAllFilters(s){
+  if(currentClass!=='all'&&!(s.subject===currentClass||s['class']===currentClass)) return false;
+  if(currentTrainer!=='all'&&s.trainer!==currentTrainer) return false;
+  if(currentDay!=='all'&&dayKeyFromVal(s.day)!==currentDay) return false;
+  if(currentTime!=='all'&&s.time!==currentTime) return false;
+  return true;
+}
+function applyCascade(changed){
+  var changedVal=changed==='subject'?currentClass:changed==='trainer'?currentTrainer:changed==='day'?currentDay:currentTime;
+  if(changedVal==='all'){
+    currentClass='all'; currentTrainer='all'; currentDay='all'; currentTime='all';
+    refreshFilters();
+    return;
+  }
+  var slots=loadTimetable();
+  if(!slots.length){ refreshFilters(); return; }
+  var match=slots.filter(slotMatchesAllFilters);
+  if(!match.length){
+    match=slots.filter(function(s){
+      if(changed==='subject') return currentClass==='all'||s.subject===currentClass||s['class']===currentClass;
+      if(changed==='trainer') return currentTrainer==='all'||s.trainer===currentTrainer;
+      if(changed==='day') return currentDay==='all'||dayKeyFromVal(s.day)===currentDay;
+      if(changed==='time') return currentTime==='all'||s.time===currentTime;
+      return true;
+    });
+  }
+  if(!match.length){ refreshFilters(); return; }
+  ['subject','trainer','day','time'].forEach(function(dim){
+    if(dim===changed) return;
+    var vals=filtUnique(match,dim);
+    var cur=dim==='subject'?currentClass:dim==='trainer'?currentTrainer:dim==='day'?currentDay:currentTime;
+    if(vals.length===1) setDimValue(dim,vals[0]);
+    else if(vals.indexOf(cur)===-1) setDimValue(dim,'all');
+  });
+  fillFilterSelect('classFilter',changed==='subject'?unionSubjects():filtUnique(match,'subject'),'All Classes');
+  fillFilterSelect('trainerFilter',changed==='trainer'?unionTrainers():filtUnique(match,'trainer'),'All Trainers');
+  fillFilterSelect('dayFilter',changed==='day'?unionDays():filtUnique(match,'day'),'All Days');
+  fillFilterSelect('timeFilter',changed==='time'?unionTimes():filtUnique(match,'time'),'All Times');
+  document.getElementById('classFilter').value=currentClass;
+  document.getElementById('trainerFilter').value=currentTrainer;
+  document.getElementById('dayFilter').value=currentDay;
+  document.getElementById('timeFilter').value=currentTime;
 }
 
 // EVENT BINDINGS
 document.getElementById('attTableBody').addEventListener('click',handleAttClick);
 document.getElementById('startAttBtn').addEventListener('click',toggleAttendanceSession);
 document.getElementById('markAllBtn').addEventListener('click',function(){ showModal('Mark all visible students Present?','This will set Present for all sessions.','info',function(){ markAllPresent(); document.getElementById('modalOverlay').classList.remove('show'); }); });
-document.getElementById('dayFilter').addEventListener('change',function(){ currentDay=this.value; renderTable(); });
-document.getElementById('timeFilter').addEventListener('change',function(){ currentTime=this.value; renderTable(); });
-document.getElementById('classFilter').addEventListener('change',function(){ currentClass=this.value; populateDayAndTimeFilters(currentClass); renderTable(); });
-document.getElementById('trainerFilter').addEventListener('change',function(){ currentTrainer=this.value; renderTable(); });
+document.getElementById('dayFilter').addEventListener('change',function(){ currentDay=this.value; applyCascade('day'); renderTable(); });
+document.getElementById('timeFilter').addEventListener('change',function(){ currentTime=this.value; applyCascade('time'); renderTable(); });
+document.getElementById('classFilter').addEventListener('change',function(){ currentClass=this.value; applyCascade('subject'); renderTable(); });
+document.getElementById('trainerFilter').addEventListener('change',function(){ currentTrainer=this.value; applyCascade('trainer'); renderTable(); });
 document.getElementById('searchInput').addEventListener('input',function(){ searchQuery=this.value.trim(); renderTable(); });
 document.getElementById('statusFilter').addEventListener('change',function(){ statusFilter=this.value; renderTable(); });
 
@@ -564,11 +762,15 @@ document.getElementById('logoutBtn').addEventListener('click',function(){ window
 
 // SIDEBAR TOGGLE
 var sidebar=document.querySelector('aside'),overlay=document.getElementById('sidebarOverlay'),sidebarBtn=document.getElementById('sidebarToggleBtn');
-function toggleSidebarMobile(){ /* MOBILE_UNIFIED_NOOP */ var b=document.getElementById('mobileMenuBtn'); if(b) b.click(); });
+function toggleSidebarMobile(){ /* MOBILE_UNIFIED_NOOP */ var b=document.getElementById('mobileMenuBtn'); if(b) b.click(); }
+
+function refreshAll(){ refreshFilters(); updateSessionLabel(); syncActiveSessionBadge(); loadSessions(); renderTable(); }
 
 window.addEventListener('storage',function(e){
-  if(e.key==='classesData'||e.key==='timetableData'||e.key==='studentsData'||e.key==='trainersData'){ populateClasses(); populateTrainers(); populateDayAndTimeFilters(currentClass); renderTable(); }
+  if(e.key==='classesData'||e.key==='timetableData'||e.key==='studentsData'||e.key==='trainersData'||e.key==='attendanceSessions'||e.key==='studySessions'||e.key==='activeAttSession'){ refreshAll(); }
 });
+window.addEventListener('focus',function(){ refreshAll(); });
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) refreshAll(); });
 
 // EXPORT
 function generateExportRows(){
@@ -616,14 +818,7 @@ function exportExcel(){
 function exportPDF(){
   var disp=getDisplaySessions(),rows=generateExportRows();
   if(rows.length===0){ showToast('No data to export','info'); return; }
-  var h='<html><head><style>body{font-family:Arial,sans-serif;padding:20px}h2{text-align:center;margin-bottom:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:12px}th{background:#2563eb;color:white}</style></head> <body>
-  <!-- Mobile Top Bar -->
-  <div id="mobileTopBar" class="mobile-top-bar">
-    <button id="mobileMenuBtn" type="button" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-    <span class="mobile-top-title">MHIT Smart Attendance</span>
-  </div>';
+  var h='<html><head><style>body{font-family:Arial,sans-serif;padding:20px}h2{text-align:center;margin-bottom:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:12px}th{background:#2563eb;color:white}</style></head><body>';
   h+='<h2>Attendance Report</h2>';
   h+='<table><thead><tr><th>Sr</th><th>Name</th><th>ID</th>';
   if(disp.length>0) h+='<th>P</th>';
@@ -637,7 +832,20 @@ function exportPDF(){
 
 // INIT
 document.getElementById('currentDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-loadSessions(); populateClasses(); populateTrainers(); populateDayAndTimeFilters('all'); renderTable(); syncActiveSessionBadge();
+loadSessions(); populateClasses(); populateTrainers(); populateDayAndTimeFilters('all'); restoreAttendanceSession(); populateDayAndTimeFilters(currentClass); updateSessionLabel(); renderTable(); syncActiveSessionBadge();
+
+// DARK MODE
+(function(){
+  var toggleModeBtn=document.getElementById('toggleModeBtn');
+  var modeIcon=document.getElementById('modeIcon');
+  var isDark=localStorage.getItem('attendanceDarkMode')==='true';
+  function applyDark(on){
+    if(on){ document.body.classList.add('dark-mode'); if(modeIcon) modeIcon.innerHTML='<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'; }
+    else { document.body.classList.remove('dark-mode'); if(modeIcon) modeIcon.innerHTML='<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'; }
+  }
+  applyDark(isDark);
+  if(toggleModeBtn){ toggleModeBtn.addEventListener('click',function(){ isDark=!isDark; localStorage.setItem('attendanceDarkMode',isDark); applyDark(isDark); }); }
+})();
 
   // mobileMenuBtnWired
   (function(){
