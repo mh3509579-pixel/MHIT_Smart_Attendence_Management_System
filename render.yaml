@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mhit-attendance
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: ORACLE_USER
+        sync: false
+      - key: ORACLE_PASSWORD
+        sync: false
+      - key: ORACLE_CONNECT
+        sync: false
+      - key: ORACLE_CONFIG_DIR
+        value: /etc/secrets
+      - key: ORACLE_WALLET_PASSWORD
+        sync: false
+      - key: ORACLE_CREATE_USER
+        value: "false"

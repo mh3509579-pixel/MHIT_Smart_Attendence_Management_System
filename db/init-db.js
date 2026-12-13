@@ -1,13 +1,22 @@
 'use strict';
 
 const oracledb = require('oracledb');
+const { walletOptions } = require('./pool');
 
-const SYS_USER = process.env.ORACLE_ADMIN_USER || 'SYSTEM';
-const SYS_PASS = process.env.ORACLE_ADMIN_PASSWORD || '615260';
-const CONNECT = process.env.ORACLE_CONNECT || 'localhost:1521/XEPDB1';
+function env(name, fallback) {
+  const v = process.env[name];
+  return (v === undefined || v === '') ? fallback : v;
+}
 
-const APP_USER = process.env.ORACLE_USER || 'MHIT';
-const APP_PASS = process.env.ORACLE_PASSWORD || '615260';
+const CONNECT = env('ORACLE_CONNECT', 'localhost:1521/XEPDB1');
+
+const APP_USER = env('ORACLE_USER', 'MHIT');
+const APP_PASS = env('ORACLE_PASSWORD', '615260');
+
+const CREATE_USER = env('ORACLE_CREATE_USER', 'true').toLowerCase() !== 'false';
+const ADMIN_USER = env('ORACLE_ADMIN_USER', 'SYSTEM');
+const ADMIN_PASS = env('ORACLE_ADMIN_PASSWORD', '615260');
+const QUOTA_TABLESPACE = env('ORACLE_QUOTA_TABLESPACE', 'USERS');
 
 const DDL = [
   `CREATE TABLE STUDENTS (
@@ -86,10 +95,16 @@ const DDL = [
    )`
 ];
 
+async function connect(user, password) {
+  return oracledb.getConnection(Object.assign({
+    user: user,
+    password: password,
+    connectString: CONNECT
+  }, walletOptions()));
+}
+
 async function ensureUser() {
-  const conn = await oracledb.getConnection({
-    user: SYS_USER, password: SYS_PASS, connectString: CONNECT
-  });
+  const conn = await connect(ADMIN_USER, ADMIN_PASS);
   try {
     const exists = await conn.execute(
       `SELECT 1 FROM all_users WHERE username = :u`,
@@ -98,8 +113,8 @@ async function ensureUser() {
     if (!exists.rows || exists.rows.length === 0) {
       await conn.execute(`CREATE USER ${APP_USER} IDENTIFIED BY "${APP_PASS}"`);
       await conn.execute(`GRANT CONNECT, RESOURCE TO ${APP_USER}`);
-      await conn.execute(`ALTER USER ${APP_USER} QUOTA UNLIMITED ON USERS`);
-      console.log(`Created user ${APP_USER}.`);
+      await conn.execute(`ALTER USER ${APP_USER} QUOTA UNLIMITED ON ${QUOTA_TABLESPACE}`);
+      console.log(`Created user ${APP_USER} (quota on ${QUOTA_TABLESPACE}).`);
     } else {
       console.log(`User ${APP_USER} already exists.`);
     }
@@ -110,9 +125,7 @@ async function ensureUser() {
 }
 
 async function createTables() {
-  const conn = await oracledb.getConnection({
-    user: APP_USER, password: APP_PASS, connectString: CONNECT
-  });
+  const conn = await connect(APP_USER, APP_PASS);
   try {
     for (const ddl of DDL) {
       const objName = (ddl.match(/CREATE (?:TABLE|INDEX)\s+(\w+)/i) || [])[1] || '?';
@@ -136,7 +149,12 @@ async function createTables() {
 (async () => {
   try {
     console.log(`Target database: ${CONNECT}`);
-    await ensureUser();
+    if (CREATE_USER) {
+      console.log(`Creating/checking schema user ${APP_USER}...`);
+      await ensureUser();
+    } else {
+      console.log(`Skipping user creation; using existing schema ${APP_USER}.`);
+    }
     console.log(`Creating tables in schema ${APP_USER}...`);
     await createTables();
     console.log('Database initialization complete.');
