@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script src="db-client.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sessions | MHIT</title>
   <link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
@@ -342,7 +343,7 @@
           <svg class="w-5 h-5 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />
           </svg>
-          <p class="text-lg font-bold text-[#131212]" style="font-family: 'Ibarra Real Nova', serif">Create New Session</p>
+          <p id="modalTitle" class="text-lg font-bold text-[#131212]" style="font-family: 'Ibarra Real Nova', serif">Create New Session</p>
         </div>
         <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-black/5 flex items-center justify-center hover:bg-black/10 transition-all cursor-pointer">
           <svg class="w-4 h-4 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -455,8 +456,47 @@
     var createClassBtn = document.getElementById('createClassBtn');
     var sessionCardsContainer = document.getElementById('sessionCardsContainer');
     var sessionEmptyPlaceholder = document.getElementById('sessionEmptyPlaceholder');
+    var modalTitle = document.getElementById('modalTitle');
+    var editingSessionId = null;
+
+    function resetSessionForm() {
+      document.getElementById('inputSessionName').value = '';
+      document.getElementById('inputDuration').value = '';
+      document.getElementById('inputStartMonth').value = '';
+      document.getElementById('inputEndMonth').value = '';
+      document.getElementById('inputStatus').value = '';
+      editingSessionId = null;
+      modalTitle.textContent = 'Create New Session';
+      createClassBtn.textContent = 'Create Session';
+    }
+
+    function openEditModal(id) {
+      var data = localStorage.getItem('studySessions');
+      var sessions = data ? JSON.parse(data) : [];
+      var s = null;
+      for (var i = 0; i < sessions.length; i++) {
+        if (sessions[i].id === id) { s = sessions[i]; break; }
+      }
+      if (!s) return;
+      editingSessionId = id;
+      document.getElementById('inputSessionName').value = s.name || '';
+      document.getElementById('inputDuration').value = s.duration || '';
+      document.getElementById('inputStartMonth').value = s.startMonth || '';
+      document.getElementById('inputEndMonth').value = s.endMonth || '';
+      document.getElementById('inputStatus').value = s.status || '';
+      modalTitle.textContent = 'Edit Session';
+      createClassBtn.textContent = 'Update Session';
+      modalOverlay.classList.add('show');
+    }
+
+    sessionCardsContainer.addEventListener('click', function (e) {
+      var btn = e.target.closest('.session-edit-btn');
+      if (!btn) return;
+      openEditModal(btn.getAttribute('data-edit-id'));
+    });
 
     addSessionBtn.addEventListener('click', function () {
+      resetSessionForm();
       modalOverlay.classList.add('show');
     });
 
@@ -502,7 +542,12 @@
         card.innerHTML =
           '<div class="flex items-start justify-between mb-3">' +
             '<p class="text-base font-bold text-black" style="font-family: \'Ibarra Real Nova\', serif">' + s.name + '</p>' +
-            '<span class="text-xs font-semibold px-3 py-1 rounded-full ' + (s.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '" style="font-family: \'Inter\', sans-serif">' + s.status + '</span>' +
+            '<div class="flex items-center gap-1.5 shrink-0">' +
+              '<span class="text-xs font-semibold px-3 py-1 rounded-full ' + (s.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700') + '" style="font-family: \'Inter\', sans-serif">' + s.status + '</span>' +
+              '<button type="button" class="session-edit-btn w-7 h-7 rounded-full bg-black/10 flex items-center justify-center hover:bg-black/20 transition-all cursor-pointer" data-edit-id="' + s.id + '" title="Edit Session" aria-label="Edit session">' +
+                '<svg class="w-3.5 h-3.5 text-black/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
           '<div class="flex flex-col gap-2">' +
             '<div class="flex items-center gap-2">' +
@@ -534,31 +579,73 @@
       var data = localStorage.getItem('studySessions');
       var sessions = data ? JSON.parse(data) : [];
 
-      if (status === 'Active') {
-        sessions.forEach(function (s) { s.status = 'Inactive'; });
+      if (editingSessionId) {
+        if (status === 'Active') {
+          sessions.forEach(function (s) { if (s.id !== editingSessionId) s.status = 'Inactive'; });
+        }
+        var found = false;
+        sessions.forEach(function (s) {
+          if (s.id === editingSessionId) {
+            s.name = sessionName;
+            s.duration = duration;
+            s.startMonth = startMonth;
+            s.endMonth = endMonth;
+            s.status = status;
+            found = true;
+          }
+        });
+        if (!found) {
+          sessions.push({ id: 'sess_' + Date.now(), name: sessionName, duration: duration, startMonth: startMonth, endMonth: endMonth, status: status });
+        }
+      } else {
+        if (status === 'Active') {
+          sessions.forEach(function (s) { s.status = 'Inactive'; });
+        }
+        sessions.push({
+          id: 'sess_' + Date.now(),
+          name: sessionName,
+          duration: duration,
+          startMonth: startMonth,
+          endMonth: endMonth,
+          status: status
+        });
       }
-
-      sessions.push({
-        id: 'sess_' + Date.now(),
-        name: sessionName,
-        duration: duration,
-        startMonth: startMonth,
-        endMonth: endMonth,
-        status: status
-      });
 
       localStorage.setItem('studySessions', JSON.stringify(sessions));
 
       loadSessions();
-
-      document.getElementById('inputSessionName').value = '';
-      document.getElementById('inputDuration').value = '';
-      document.getElementById('inputStartMonth').value = '';
-      document.getElementById('inputEndMonth').value = '';
-      document.getElementById('inputStatus').value = '';
+      updateSessionLabel();
+      resetSessionForm();
 
       modalOverlay.classList.remove('show');
     });
+
+    var viewToggleBtn = document.getElementById('viewToggleBtn');
+    var sessionsViewMode = localStorage.getItem('sessionsViewMode') === 'list' ? 'list' : 'grid';
+    var VIEW_GRID_ICON = '<rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="21" x2="9" y2="9" />';
+    var VIEW_LIST_ICON = '<line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />';
+    function applySessionsView() {
+      if (sessionsViewMode === 'list') {
+        sessionCardsContainer.className = 'flex flex-col gap-3 md:gap-4';
+        if (viewToggleBtn) viewToggleBtn.innerHTML = VIEW_GRID_ICON;
+      } else {
+        sessionCardsContainer.className = 'grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6';
+        if (viewToggleBtn) viewToggleBtn.innerHTML = VIEW_LIST_ICON;
+      }
+      if (viewToggleBtn) viewToggleBtn.setAttribute('aria-label', sessionsViewMode === 'list' ? 'Switch to grid view' : 'Switch to list view');
+    }
+    function toggleSessionsView() {
+      sessionsViewMode = sessionsViewMode === 'list' ? 'grid' : 'list';
+      localStorage.setItem('sessionsViewMode', sessionsViewMode);
+      applySessionsView();
+    }
+    if (viewToggleBtn) {
+      viewToggleBtn.addEventListener('click', toggleSessionsView);
+      viewToggleBtn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSessionsView(); }
+      });
+    }
+    applySessionsView();
 
     loadSessions();
 
